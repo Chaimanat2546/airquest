@@ -1,0 +1,6 @@
+mysql/data/*
+html/airquest/public/build
+html/airquest/public/hot
+html/airquest/public/storage
+html/airquest/storage/*.key
+html/airquest/vendor
