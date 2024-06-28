@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+
+}
+.checkpoint-details{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 300px;
+    margin: 30px;
+    border-radius: 3px;
+    box-shadow: 0px 5px 5px 0px rgba(50,50,50,.4);
+    background-color: #C4CCC7;
+    & .details-container {
+        padding: 10px;
+        font-size: 1rem;
+    }
+}
+.details{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+#image{
+    margin-top: 15px;
+    width: 230px;
+    height: 150px;
+    border-radius: 3px;
+    box-shadow: 0px 5px 10px 0px rgba(50, 50, 50, .5) inset;
+    filter: brightness(80%);
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 45px;
+}
+.button{
+    background-color: #F3F3F3;
+    border-radius: 15px;
+    box-shadow: #00000040 0 5px 2px;
+    color: black;
+    cursor: pointer;
+    display: inline-block;
+    padding: 15px 50px;
+    width: 280px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 250ms;
+    border: 0;
+    font-size: 1rem;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    margin: 10px;
+}
+#title{
+    margin: 20px;
+    margin-left: 35px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #000000;
+}
+.date{
+    margin: 20px;
+    margin-left: 35px;
+}
+.date-inputs label {
+    width: 120px;
+    margin-right: 10px;
+}
+
+.date-inputs input[type="date"] {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

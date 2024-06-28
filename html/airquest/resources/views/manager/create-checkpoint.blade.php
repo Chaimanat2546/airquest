@@ -1,0 +1,127 @@
+@extends('layouts.layout')
+@section('title')
+Create Checkpoint | Air Quest
+@endsection
+@section('content')
+<style>
+    #img-view{
+        display:flex;
+    width: 320px;
+    height: 150px;
+    border: 2px dashed #bbb5ff;
+    background: #f7f8ff;
+    background-position: center;
+    background-size: cover;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+</style>
+<div class="manager-regis">
+    <div class="content-manager-regis">
+
+        <form action="{{ route('create-checkpoint') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="header-text">
+                <p><b>กรุณาใส่ชื่อจุดเช็คอิน</b></p>
+            </div>
+            <div class="div-input">
+                <input type="text" class="name" name="cl_name" placeholder="Name" value="{{ old('cl_name') }}" required>
+            </div>
+            <div class="header-text">
+                <p><b>กรุณาใส่ที่อยู่จุดเช็คอิน</b></p>
+            </div>
+            @if(Session::get('error') == "มีจุดเช็คอินนี้อยู่ในระบบแล้ว")
+                    <p style="color: red;font-size:16px">{{ Session::get('error')}}</p>
+            @endif
+            @error('cl_lat')
+            <span class="invalid-feedback" role="alert">
+                <p style="color: red;font-size:16px">{{ $message }}</p>
+            </span>
+            @enderror
+            <div class="justify-center">
+                <input type="text" class="input-location" name="cl_lat" id="cl_lat" placeholder="ละติจูด" required>
+                <input type="text" class="input-location" name="cl_long" id="cl_long" placeholder="ลองจิจูด" required>
+                <a title="ใช้ตำแหน่งปัจจุบันของคุณ!" class="btn-get-location" onclick="getLocation()"><i class="fa-solid fa-location-crosshairs"></i></a>
+            </div>
+            <div class="header-text">
+                <p><b>กรุณาใส่ภาพตัวอย่าง</b></p>
+            </div>
+            <div id="drop-area">
+                <label for="input-image">
+                    <input type="file" id="input-image" accept="image/*" name="upload-image" hidden>
+                    <div id="img-view">
+                        <i class="fa-solid fa-upload" style="font-size: 40px"></i><br>
+                            <p>เลือกภาพ</p>
+                    </div>
+                </label>
+            </div>
+            @if(Session::get('error') == "มีบางอย่างผิดพลาด กรุณาตรวจสอบไฟล์ภาพ")
+                    <p style="color: red;font-size:16px">{{ Session::get('error')}}</p>
+                    @endif
+            <div class="select-region">
+                <div class="header-text">
+                    <p><b>กรุณาใส่รหัสผ่านของท่าน</b></p>
+                    @if(Session::get('error') == "รหัสผ่านไม่ถูกต้อง")
+                    <p style="color: red;font-size:16px">{{ Session::get('error')}}</p>
+                    @endif
+                </div>
+                <div class="div-input">
+                    <input id="password" type="password" class="password form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
+
+                    @error('password')
+                    <span class="invalid-feedback" role="alert">
+                        <p style="color: red;font-size:16px">{{ $message }}</p>
+                    </span>
+                    @enderror
+                </div>
+            </div>
+            <div class="btn-confirm">
+                <button class="btn-manage-regis" type="submit">ยืนยัน</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+<script>
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            x.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function showPosition(position) {
+        document.getElementById("cl_lat").value = position.coords.latitude;
+        document.getElementById("cl_long").value = position.coords.longitude;
+    }
+    let drop_area = document.getElementById('drop-area');
+    let image_input = document.getElementById('input-image');
+    let img = document.getElementById('img');
+    let img_view = document.getElementById('img-view');
+
+    image_input.addEventListener("change", uploadImage);
+    function uploadImage(){
+        let img_path = URL.createObjectURL(image_input.files[0]);
+        img_view.style.backgroundImage = `url(${img_path})`;
+        img_view.style.backgroundSize = 'cover';
+        img_view.style.backgroundRepeat = 'no-repeat';
+        img_view.style.backgroundPosition = 'center';
+        img_view.textContent = "";
+        img_view.style.border = 0;
+    }
+    drop_area.addEventListener("dragover",function(ev){
+        ev.preventDefault();
+    });
+    drop_area.addEventListener("drop",function(ev){
+        ev.preventDefault();
+        image_input.files = ev.dataTransfer.files;
+        uploadImage()
+    });
+</script>
+
+@endsection

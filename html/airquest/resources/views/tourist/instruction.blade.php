@@ -1,0 +1,49 @@
+@extends('layouts.layout')
+@section('title')
+Instructions | Air Quest
+@endsection
+@section('content')
+<style>
+    .page{
+        display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    }
+   .instruction-box{
+    margin-top: 35px;
+    background-color: #ffffffda;
+    border-radius: 25px;
+    border: 1;
+    width: fit-content;
+    height: fit-content;
+    box-shadow: #00000040 0 5px 5px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+   }
+   .template-image{
+    margin-top: 35px;
+    width: 360px;
+    height: 180px;
+    border-radius: 25px;
+    transition:transform 0.25s ease;
+   }
+   .template-image:hover{
+    -webkit-transform:scale(1.5); /* or some other value */
+    transform:scale(2);
+   }
+</style>
+<div class="page">
+<div class="instruction-box">
+    <h2>1.ถ่ายภาพให้ได้ใกล้เคียงกับภาพตัวอย่างมากที่สุด
+        <h3>(ใกล้เคียงในทีนี้หมายถึงมุมกล้อง และทิศทางเท่านั้น ไม่รวมถึงองค์ประกอบอื่นๆในภาพที่อาจมีการเปลี่ยนแปลงตามกาลเวลา)
+        </h3>
+    </h2>
+    <img class="template-image" src="{{url($image_path)}}" alt="">
+</div>
+<a href="{{ url('/tourist/camera/'.$lat.'/'.$long) }}" class="btn-next btn-history">ต่อไป</a>
+</div>
+@endsection

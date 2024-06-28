@@ -24,10 +24,15 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'u_name' => fake()->name(),
+            'u_username' => fake()->unique()->userName(),
+            //'u_email' => fake()->unique()->safeEmail(),
+            //'email_verified_at' => now(),
+            'u_role_id'=>fake()->randomElement(['T', 'S', 'A', 'M']),
             'password' => static::$password ??= Hash::make('password'),
+            'u_points'=>fake()->numberBetween(0,300),
+            'u_status'=>fake()->numberBetween(0,1),
+            'rg_id'=>fake()->numberBetween(0,77),
             'remember_token' => Str::random(10),
         ];
     }

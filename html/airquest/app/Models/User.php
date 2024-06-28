@@ -10,16 +10,26 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
-
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
+    protected $table = 'aq_users';
+    protected $primaryKey = 'u_id';
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'u_name',
+        'u_facebook_id',
+        'u_google_id',
+        'u_email',
+        'u_username',
+        'u_password',
+        'u_points',
+        'u_status',
+        'u_role_id',
+        'rg_id',
+        'u_avatar',
+
     ];
 
     /**
@@ -43,5 +53,9 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function region()
+    {
+        return $this->belongsTo(RegionsModel::class, 'rg_id', 'rg_id');
     }
 }

@@ -272,7 +272,7 @@ class SQLiteGrammar extends Grammar
                             'change' => true,
                             'type' => $column['type_name'],
                             'nullable' => $column['nullable'],
-                            'default' => is_null($column['default']) ? null : new Expression($column['default']),
+                            'default' => $column['default'] ? new Expression($column['default']) : null,
                             'autoIncrement' => $column['auto_increment'],
                             'collation' => $column['collation'],
                             'comment' => $column['comment'],

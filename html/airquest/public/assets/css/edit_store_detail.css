@@ -1,0 +1,98 @@
+    .result-box-data #point {
+        text-align: center;
+        padding: 0;
+    }
+
+    .result-box-data input {
+        border: none;
+        width: 100%;
+        height: 100%;
+        padding-left: 1rem;
+    }
+
+    .content-store-list {
+        width: 100%;
+        height: 70%;
+        margin-top: 20%;
+        background: #B3D6C075;
+        border-radius: 15px;
+        box-shadow: #00000040 5px 0 2px 0;
+    }
+
+    .div-point {
+        margin: 10%;
+        font-size: medium;
+    }
+
+    .header-store-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .btn-history-store {
+        margin-top: 2rem;
+        width: 100%;
+        border: none;
+        height: 2rem;
+        border-radius: 6px;
+        box-shadow: #00000040 0 5px 2px 0;
+
+    }
+
+    .btn-reset {
+        width: 100%;
+        border: none;
+        height: 2rem;
+        margin-top: -10px;
+        border-radius: 6px;
+        box-shadow: #00000040 0 5px 2px 0;
+    }
+
+    .btn-store-edit {
+        background-color: #F3F3F3;
+        border-radius: 15px;
+        box-shadow: #00000040 0 5px 2px;
+        color: black;
+        cursor: pointer;
+        display: inline-block;
+        padding: 15px 150px;
+        text-align: center;
+        text-decoration: none;
+        transition: all 250ms;
+        border: 0;
+        font-size: 1rem;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        margin-top: 3rem;
+        width: 100%;
+    }
+
+    @media screen and (max-width: 767px) {
+        .content-store-list {
+            width: 100%;
+            height: 60%;
+            margin-top: 20%;
+            background: #B3D6C075;
+            border-radius: 15px;
+            box-shadow: #00000040 5px 0 2px 0;
+        }
+
+        .btn-store-edit {
+            margin-top: 30%;
+        }
+
+        .result-data {
+            font-size: large;
+        }
+
+        .header-text-store {
+            font-size: x-large;
+        }
+
+        .store-regis {
+            width: 20rem;
+        }
+    }
