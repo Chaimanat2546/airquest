@@ -12,6 +12,7 @@ Instructions | Air Quest
     }
    .instruction-box{
     margin-top: 35px;
+    margin-bottom: 100px;
     background-color: #ffffffda;
     border-radius: 25px;
     border: 1;
@@ -39,8 +40,9 @@ Instructions | Air Quest
 <div class="page">
 <div class="instruction-box">
     <h2>1.ถ่ายภาพให้ได้ใกล้เคียงกับภาพตัวอย่างมากที่สุด
-        <h3>(ใกล้เคียงในทีนี้หมายถึงมุมกล้อง และทิศทางเท่านั้น ไม่รวมถึงองค์ประกอบอื่นๆในภาพที่อาจมีการเปลี่ยนแปลงตามกาลเวลา)
-        </h3>
+        <h4>
+            (ใกล้เคียงในทีนี้หมายถึงมุมกล้อง และทิศทางเท่านั้น ไม่รวมถึงองค์ประกอบอื่นๆในภาพที่อาจมีการเปลี่ยนแปลงตามกาลเวลา)
+        </h4>
     </h2>
     <img class="template-image" src="{{url($image_path)}}" alt="">
 </div>

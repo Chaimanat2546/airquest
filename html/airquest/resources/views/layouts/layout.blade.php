@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{asset('assets/CSS/manager_regis.css')}}">
     <link rel="stylesheet" href="{{asset('assets/CSS/admin.css')}}">
     <link rel="stylesheet" href="{{asset('assets/CSS/store-regis.css')}}">
+    
 
 
 
@@ -109,7 +110,7 @@
             window.location.href = '/admin/create-manager/process';
         }
         function redirectToManagerList() {
-            window.location.href = '/';
+            window.location.href = '/admin/manage-manager';
         }
         function redirectToStoreList(){
             window.location.href = '/manager/store-list';

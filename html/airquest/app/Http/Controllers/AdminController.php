@@ -17,6 +17,16 @@ class AdminController extends Controller
         $regions = RegionsModel::all();
         return view('admin.manager-regis', compact('regions'));
     }
+    public function toggleLock($id)
+{
+    $manager = user::find($id);
+    if ($manager) {
+        $manager->u_status = !$manager->u_status;
+        $manager->save();
+        return response()->json(['status' => 'success']);
+    }
+    return response()->json(['status' => 'error'], 404);
+}
 
     public function manageManager()
     {

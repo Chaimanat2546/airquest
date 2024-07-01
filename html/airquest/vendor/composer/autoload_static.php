@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
+class ComposerStaticInit76f2c3e07c5600e07678be8463553ad5
 {
     public static $files = array (
         '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
@@ -359,8 +359,8 @@ class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
         ),
         'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-factory/src',
-            1 => __DIR__ . '/..' . '/psr/http-message/src',
+            0 => __DIR__ . '/..' . '/psr/http-message/src',
+            1 => __DIR__ . '/..' . '/psr/http-factory/src',
         ),
         'Psr\\Http\\Client\\' => 
         array (
@@ -563,6 +563,7 @@ class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
 
     public static $classMap = array (
         'App\\Http\\Controllers\\AQIController' => __DIR__ . '/../..' . '/app/Http/Controllers/AQIController.php',
+        'App\\Http\\Controllers\\AdminController' => __DIR__ . '/../..' . '/app/Http/Controllers/AdminController.php',
         'App\\Http\\Controllers\\AuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/AuthController.php',
         'App\\Http\\Controllers\\Auth\\ConfirmPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ConfirmPasswordController.php',
         'App\\Http\\Controllers\\Auth\\ForgotPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ForgotPasswordController.php',
@@ -573,8 +574,12 @@ class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
         'App\\Http\\Controllers\\CheckInController' => __DIR__ . '/../..' . '/app/Http/Controllers/CheckInController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
+        'App\\Http\\Controllers\\ManagerController' => __DIR__ . '/../..' . '/app/Http/Controllers/ManagerController.php',
+        'App\\Http\\Controllers\\QrcodeController' => __DIR__ . '/../..' . '/app/Http/Controllers/QrcodeController.php',
+        'App\\Http\\Controllers\\RedeemController' => __DIR__ . '/../..' . '/app/Http/Controllers/RedeemController.php',
         'App\\Http\\Controllers\\SocialController' => __DIR__ . '/../..' . '/app/Http/Controllers/SocialController.php',
         'App\\Http\\Controllers\\TouristCheckpointController' => __DIR__ . '/../..' . '/app/Http/Controllers/TouristCheckpointController.php',
+        'App\\Http\\Controllers\\TouristRedeemController' => __DIR__ . '/../..' . '/app/Http/Controllers/TouristRedeemController.php',
         'App\\Http\\Middleware\\Admin' => __DIR__ . '/../..' . '/app/Http/Middleware/Admin.php',
         'App\\Http\\Middleware\\Manager' => __DIR__ . '/../..' . '/app/Http/Middleware/Manager.php',
         'App\\Http\\Middleware\\RoleChecker' => __DIR__ . '/../..' . '/app/Http/Middleware/RoleChecker.php',
@@ -582,7 +587,11 @@ class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
         'App\\Http\\Middleware\\Tourist' => __DIR__ . '/../..' . '/app/Http/Middleware/Tourist.php',
         'App\\Models\\CheckpointListModel' => __DIR__ . '/../..' . '/app/Models/CheckpointListModel.php',
         'App\\Models\\LocationDataModel' => __DIR__ . '/../..' . '/app/Models/LocationDataModel.php',
+        'App\\Models\\RegionsModel' => __DIR__ . '/../..' . '/app/Models/RegionsModel.php',
+        'App\\Models\\StoreRedeemModel' => __DIR__ . '/../..' . '/app/Models/StoreRedeemModel.php',
         'App\\Models\\TouristCheckpointModel' => __DIR__ . '/../..' . '/app/Models/TouristCheckpointModel.php',
+        'App\\Models\\TouristRedeemModel' => __DIR__ . '/../..' . '/app/Models/TouristRedeemModel.php',
+        'App\\Models\\TouristRedeemedModel' => __DIR__ . '/../..' . '/app/Models/TouristRedeemedModel.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
@@ -6958,9 +6967,9 @@ class ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf939cb29b4e626c65fd8f0d7a8eb6656::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit76f2c3e07c5600e07678be8463553ad5::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit76f2c3e07c5600e07678be8463553ad5::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit76f2c3e07c5600e07678be8463553ad5::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -50,7 +50,7 @@ function thai_month_name($month_number) {
             </div>
 
             <div class="recommendation"></div>
-            <button class="back-button" onclick="window.location.href='/search_AQI'">ย้อนกลับ</button>
+            <button class="back-button" onclick="window.location.href='/search_AQI'">กลับ</button>
     </div>
     <script src="{{ asset('assets/script/aqi_area.js') }}"></script>
 

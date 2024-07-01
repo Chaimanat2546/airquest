@@ -135,6 +135,6 @@ Search for location| AirQuest
     <button role="button" id="submit" class="button">ค้นหา</button>
 </div>
 <div class="button-container">
-    <button role="button" id="cancel" class="button">ยกเลิก</button>
+    <button role="button" id="cancel" class="button" onclick="window.location.href='/tourist'">ยกเลิก</button>
 </div>
 @endsection

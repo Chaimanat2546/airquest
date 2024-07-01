@@ -9,6 +9,12 @@
         height: 100%;
         padding-left: 1rem;
     }
+    .result-box-data i {
+        padding: 0px 10px 0px 0px;
+        font-size: large;
+        cursor: pointer;
+
+    }
 
     .content-store-list {
         width: 100%;
@@ -66,7 +72,6 @@
         user-select: none;
         -webkit-user-select: none;
         touch-action: manipulation;
-        margin-top: 3rem;
         width: 100%;
     }
 

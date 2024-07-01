@@ -151,3 +151,5 @@ Route::get('/manager/checkpoint', [AQIController::class, 'showAllCheckpoints'])-
 Route::get('/all-checkpoints', [AQIController::class, 'showAllCheckpoints'])->name('all-checkpoints');
 Route::get('/edit-checkpoint/{checkpointId}', [AQIController::class, 'editCheckpoint'])->name('edit.checkpoint');
 Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCheckpoint'])->name('update.checkpoint');
+Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock');
+Route::post('/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock');

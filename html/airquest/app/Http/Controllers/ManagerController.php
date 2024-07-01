@@ -15,20 +15,22 @@ use Illuminate\Support\Facades\Crypt;
 
 class ManagerController extends Controller
 {
-    public function checkpointQrCodeGenerator($lat, $long){
-        $string = 'http://localhost:8000/tourist/instruction/'.$lat.'/'.$long;
+    public function checkpointQrCodeGenerator($lat, $long)
+    {
+        $string = 'http://localhost:8000/tourist/instruction/' . $lat . '/' . $long;
         $qr_code = QrCode::size(250)
-        ->format('png')
-        ->style('dot')
-        ->eye('circle')
-        ->margin(1)
-        ->eyeColor(0, 204, 167, 26, 204, 167, 26)
-        ->eyeColor(1, 204, 167, 26, 204, 167, 26)
-        ->eyeColor(2, 204, 167, 26, 204, 167, 26)
-        ->generate($string);
+            ->format('png')
+            ->style('dot')
+            ->eye('circle')
+            ->margin(1)
+            ->eyeColor(0, 204, 167, 26, 204, 167, 26)
+            ->eyeColor(1, 204, 167, 26, 204, 167, 26)
+            ->eyeColor(2, 204, 167, 26, 204, 167, 26)
+            ->generate($string);
         return $qr_code;
     }
-    public function insertCheckpoint(Request $request){
+    public function insertCheckpoint(Request $request)
+    {
         $request->validate([
             'cl_name' => 'required',
             'cl_lat' => 'required|numeric',
@@ -50,50 +52,47 @@ class ManagerController extends Controller
         $long = $request->cl_long;
         $user_id = Auth::user()->u_id;
         $rg_id = Auth::user()->rg_id;
-        if (Hash::check($pass_manager, Auth::user()->password)){
-            if((!CLM::where('cl_lat',$lat)->where('cl_long',$long)->exists())){
-            if( $request->hasFile('upload-image')){
-                $image = $request->file('upload-image');
-                $path = public_path(). '/checkpoints/img/'. $lat . '/' . $long .'/';
-                $filename = time().'.'.'lat.'. $lat .'.'.'long.'. $long .'.'.'u.'.$user_id.'.'.$image->getClientOriginalExtension();
-                $image->move($path,$filename);
-                $image_path = '/checkpoints/img/'. $lat . '/' . $long .'/'.$filename;
-                $checkpoint = new CLM();
-                $checkpoint->cl_name = $request->cl_name;
-                $checkpoint->cl_lat = $lat;
-                $checkpoint->cl_long = $long;
-                $checkpoint->cl_template_image = $image_path;
-                $checkpoint->rg_id = $rg_id;
-                $checkpoint->save();
-                $qr_code = $this->checkpointQrCodeGenerator($lat, $long);
-                return redirect()->route('create-checkpoint-result')
-                ->with('Qr', $qr_code)
-                ->with('success',true)
-                ->with('checkpoint_name', $request->cl_name)
-                ->with('lat', $lat)
-                ->with('long', $long)
-                ->with('image_path', $image_path)
-
-                ;
-            }else{
-                return redirect()->back()->with('error', 'มีบางอย่างผิดพลาด กรุณาตรวจสอบไฟล์ภาพ');
+        if (Hash::check($pass_manager, Auth::user()->password)) {
+            if ((!CLM::where('cl_lat', $lat)->where('cl_long', $long)->exists())) {
+                if ($request->hasFile('upload-image')) {
+                    $image = $request->file('upload-image');
+                    $path = public_path() . '/checkpoints/img/' . $lat . '/' . $long . '/';
+                    $filename = time() . '.' . 'lat.' . $lat . '.' . 'long.' . $long . '.' . 'u.' . $user_id . '.' . $image->getClientOriginalExtension();
+                    $image->move($path, $filename);
+                    $image_path = '/checkpoints/img/' . $lat . '/' . $long . '/' . $filename;
+                    $checkpoint = new CLM();
+                    $checkpoint->cl_name = $request->cl_name;
+                    $checkpoint->cl_lat = $lat;
+                    $checkpoint->cl_long = $long;
+                    $checkpoint->cl_template_image = $image_path;
+                    $checkpoint->rg_id = $rg_id;
+                    $checkpoint->save();
+                    $qr_code = $this->checkpointQrCodeGenerator($lat, $long);
+                    return redirect()->route('create-checkpoint-result')
+                        ->with('Qr', $qr_code)
+                        ->with('success', true)
+                        ->with('checkpoint_name', $request->cl_name)
+                        ->with('lat', $lat)
+                        ->with('long', $long)
+                        ->with('image_path', $image_path);
+                } else {
+                    return redirect()->back()->with('error', 'มีบางอย่างผิดพลาด กรุณาตรวจสอบไฟล์ภาพ');
+                }
+            } else {
+                return redirect()->back()->with('error', 'มีจุดเช็คอินนี้อยู่ในระบบแล้ว');
             }
-        }else{
-            return redirect()->back()->with('error', 'มีจุดเช็คอินนี้อยู่ในระบบแล้ว');
-        }
-
-        }else{
+        } else {
             return redirect()->back()->with('error', 'รหัสผ่านไม่ถูกต้อง');
         }
     }
 
     public function messages(): array
-{
-    return [
-        'cl_lat.numeric' => 'ละติจูดต้องเป็นตัวเลข',
-        'cl_long.numeric' => 'ละติจูดต้องเป็นตัวเลข',
-    ];
-}
+    {
+        return [
+            'cl_lat.numeric' => 'ละติจูดต้องเป็นตัวเลข',
+            'cl_long.numeric' => 'ละติจูดต้องเป็นตัวเลข',
+        ];
+    }
     public function insertStore(Request $request)
     {
         $request->validate([
@@ -130,22 +129,35 @@ class ManagerController extends Controller
             $username = $user->u_name;
             $store_username = $user->u_username;
             $store_pass_random = $store_password;
+            $store_status = $user->u_status;
 
 
             return redirect('/manager/create_store/result')
                 ->with('name', $username)
                 ->with('success', true)
                 ->with('manager_username', $store_username)
+                ->with('store_status', $store_status)
                 ->with('manager_pass', $store_pass_random);
         } else {
             return redirect()->back()->with('error', 'รหัสผ่านไม่ถูกต้อง');
         }
     }
+    public function toggleLock($id)
+    {
+        $store = user::find($id);
+        if ($store) {
+            $store->u_status = !$store->u_status;
+            $store->save();
+            return response()->json(['status' => 'success']);
+        }
+        return response()->json(['status' => 'error'], 404);
+    }
     public function registerResult()
     {
         return view('manager.show_create_store');
     }
-    public function registerCheckpointResult(){
+    public function registerCheckpointResult()
+    {
         return view('manager.result-create-checkpoint');
     }
 
@@ -201,10 +213,10 @@ class ManagerController extends Controller
     }
 
     public function storeHistory($id)
-{
-    $store = User::findOrFail($id);
-    $storeHistory = StoreRedeemedModel::where('u_id_store', $id)->get();
+    {
+        $store = User::findOrFail($id);
+        $storeHistory = StoreRedeemedModel::where('u_id_store', $id)->get();
 
-    return view('manager.manager_history', compact('store', 'storeHistory'));
-}
+        return view('manager.manager_history', compact('store', 'storeHistory'));
+    }
 }

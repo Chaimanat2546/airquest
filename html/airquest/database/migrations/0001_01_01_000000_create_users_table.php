@@ -99,10 +99,10 @@ return new class extends Migration
         Schema::create('aq_users', function (Blueprint $table) {
             $table->bigIncrements('u_id')->primary();
             $table->string('u_facebook_id')->nullable();
-            $table->string('u_google_id')->nullable();
+            $table->string('u_google_id')->nullable()->unique();
             $table->string('u_name');
-            $table->string('u_email')->nullable();
-            $table->string('u_username')->nullable();
+            $table->string('u_email')->unique()->nullable();
+            $table->string('u_username')->unique()->nullable();
             //$table->timestamp('email_verified_at')->nullable();
             $table->string('password')->nullable();
             $table->integer('u_points')->nullable();
@@ -114,7 +114,6 @@ return new class extends Migration
             $table->string('u_redeem_token')->nullable();
             $table->rememberToken();
             $table->timestamps();
-
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

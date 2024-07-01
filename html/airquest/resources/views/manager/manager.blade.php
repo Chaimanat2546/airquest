@@ -1,5 +1,16 @@
 @extends('layouts.layout')
+<style>
+    .div-manager-home {
+        margin: auto;
+        width: 100%;
+        height: 225px;
+        margin-top: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
+    }
+</style>
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
@@ -12,7 +23,7 @@
                         {{ session('status') }}
                     </div>
                     @endif
-                    <div class="div-admin-home">
+                    <div class="div-manager-home">
                         <!-- button rg new manager -->
                         <div>
                             <button class="btn-new-manager" onclick="redirectToCreateStore()">
@@ -42,6 +53,7 @@
         </div>
     </div>
 </div>
+
 
 
 @endsection
