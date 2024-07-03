@@ -27,6 +27,5 @@ class Admin
         else{
             return redirect()->route('forbidden');
         }
-
     }
 }

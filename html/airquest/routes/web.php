@@ -26,7 +26,7 @@ Route::post('/airquest/logout', [LoginController::class, 'logout'])->name('logou
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/admin',function(){
-        return view('admin.admin');
+    return view('admin.admin');
 })->name('admin')->middleware('admin');
 
 Route::get('tourist',function(){
