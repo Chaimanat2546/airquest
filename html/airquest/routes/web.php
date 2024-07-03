@@ -56,7 +56,7 @@ Route::get('tourist/camera/{lat}/{long}', function(){
 Route::post('tourist/camera/{lat}/{long}', [CheckInController::class,'camera'])->name('camera-post')->middleware('tourist');
 
 
-Route::get('role-checker')->name('role-checker')->middleware('role-checker');
+Route::get('/airquest/role-checker')->name('role-checker')->middleware('role-checker');
 
 Route::get('tourist/qr-scanner', function(){
     return view('tourist.qr-scanner');
