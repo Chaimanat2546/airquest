@@ -20,7 +20,7 @@
 
 
 </head>
-
+@if(Auth::check())
 <body>
     <div class="store-home-page">
         <!-- navbar -->
@@ -34,7 +34,7 @@
             <div class="nav-content">
                 <div class="nav-profile">
                     <!-- Waiting to edit the picture -->
-                    @if(Auth::check())
+
                     @if(Auth::user()->u_role_id == 'T')
                     <img src="{{ Auth::user()->u_avatar }}" alt="Profile Picture" class="profile-pic" style="width: 40px; height: 40px;">
                     @elseif(Auth::user()->u_role_id == 'S')
@@ -44,7 +44,7 @@
                     @elseif(Auth::user()->u_role_id == 'A')
                     <img src="{{ asset('assets/image/user_profile_icon/admin.png') }}" alt="Profile Picture" class="profile-pic" style="width: 40px; height: 40px;">
                     @endif
-                    @endif
+
                     <span class="username">{{ Auth::user()->u_name }}</span>
                     <i class="fa-solid fa-chevron-down profile-arrow" id="dropdown-logout"></i>
                     <div class="dropdown-content">
@@ -81,6 +81,7 @@
             @yield('content')
         </main>
     </div>
+    @endif
     <script>
         document.querySelector('.hamburger').addEventListener('click', function() {
             document.querySelector('.navbar').classList.toggle('open');
