@@ -115,6 +115,7 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+        DB::statement("INSERT INTO `aq_users` (`u_name`, `u_password`, `u_status`, `u_role_id`) VALUES ('Admin',Hash::make('a1rq'),'1','A')");
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
