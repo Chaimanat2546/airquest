@@ -117,7 +117,7 @@ return new class extends Migration
             $table->timestamps();
         });
         $password = Hash::make('a1rq');
-        DB::statement("INSERT INTO `aq_users` (`u_id`, `u_facebook_id`, `u_google_id`, `u_name`, `u_email`, `u_username`, `password`, `u_points`, `u_status`, `u_role_id`, `rg_id`, `u_avatar`, `u_redeem_token`, `remember_token`, `created_at`, `updated_at`) VALUES (NULL, NULL, NULL, 'Admin', NULL, 'admin', $password, NULL, '1', 'A', NULL, NULL, NULL, NULL, NULL, NULL);");
+        DB::statement("INSERT INTO `aq_users` (`u_id`, `u_facebook_id`, `u_google_id`, `u_name`, `u_email`, `u_username`, `password`, `u_points`, `u_status`, `u_role_id`, `rg_id`, `u_avatar`, `u_redeem_token`, `remember_token`, `created_at`, `updated_at`) VALUES (NULL, NULL, NULL, 'Admin', NULL, 'admin', '$password', NULL, '1', 'A', NULL, NULL, NULL, NULL, NULL, NULL);");
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
