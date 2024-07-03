@@ -4,7 +4,7 @@
 Inspect Result | AirQuest
 @endsection
 
-<link rel="stylesheet" href="{{ asset('assets/css/inspect-result.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/inspect-result.css') }}">
 
 @section('content')
 <div class="inspect-result">
