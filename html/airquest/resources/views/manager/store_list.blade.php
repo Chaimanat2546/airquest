@@ -20,7 +20,7 @@
             </div>
             <div class="scrollbar">
                 <div class="store-list">
-                    <form action="{{ route('store.edit') }}" method="GET" id="store-select-form">
+                    <form action="{{ route('store.edit') }}" method="GET" id="store-select-form" >
                         <input type="hidden" id="selected_store_id" name="store_id">
                         @foreach ($userStore as $store)
                         <div class="store-item" onclick="selectStore(event, '{{ $store->u_id}}')">
@@ -31,13 +31,11 @@
                 </div>
             </div>
         </div>
-
     </div>
-    
 </div>
 <script>
     function selectStore(event, storeId) {
-        event.preventDefault(); 
+        event.preventDefault();
         document.getElementById('selected_store_id').value = storeId;
         document.getElementById('store-select-form').submit();
     }

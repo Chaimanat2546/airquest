@@ -11,11 +11,22 @@ class RedeemController extends Controller
 {
     public function storeRedeemPage($u_id,$token){
         $user = User::find($u_id);
+        
         if($user->u_redeem_token == $token){
         return view('store.redeem', compact('u_id', 'token'));
         }return redirect('/redeem/result')
         ->with('error', 'InvalidToken')
-        ->with('user_name', $user->u_name);
+        ->with('user_name', $user->u_name)
+        ;
+        
+    }
+    public function storeToken(){
+        $user_id = Auth::user()->u_id;
+        $user = User::find($user_id);
+        $store_token = $this->generateRandomStoreToken();
+        $user->u_redeem_token = $store_token;
+        $user->save();
+        return view('store.token_redeem', compact('store_token'));
     }
     public function touristRedeem(Request $request){
         $u_id = $request->input('u_id');
@@ -51,6 +62,15 @@ class RedeemController extends Controller
         ->with('user_name', $user->u_name);
     }
     public function generateRandomToken($length = 32) {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[random_int(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
+    public function generateRandomStoreToken($length = 6) {
         $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $charactersLength = strlen($characters);
         $randomString = '';

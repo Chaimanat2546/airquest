@@ -55,7 +55,7 @@
                         </div>
                     </div>
                     <div class="div-btn-lock">
-                        <button type="button" class="btn-lock" onclick="toggleLock({{ $manager->u_id }})">
+                        <button type="button" class="btn-lock" onclick="toggleLock('{{ $manager->u_id }}')">
                             @if($manager->u_status == 0)
                             <i class="fas fa-lock"></i>
                             @else

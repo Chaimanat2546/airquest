@@ -49,8 +49,10 @@ Route::get('auth/facebook/callback', 'App\Http\Controllers\SocialController@logi
 Route::get('auth/google', 'App\Http\Controllers\SocialController@googleRedirect');
 Route::get('auth/google/callback', 'App\Http\Controllers\SocialController@loginWithGoogle');
 
-Route::get('tourist/camera/{lat}/{long}', [CheckInController::class,'camera'])->name('camera')->middleware('tourist');
-
+Route::get('tourist/camera/{lat}/{long}', function(){
+    return redirect('/role-checker');
+})->name('camera')->middleware('tourist');
+Route::post('tourist/camera/{lat}/{long}', [CheckInController::class,'camera'])->name('camera-post')->middleware('tourist');
 
 
 Route::get('role-checker')->name('role-checker')->middleware('role-checker');
@@ -143,13 +145,34 @@ Route::get('/manager/create-checkpoint/result', [ManagerController::class,'regis
 Route::get('/manager/store-list',[ManagerController::class,'showStoreList'])->middleware('manager');
 Route::get('/manager/store-list/result',[ManagerController::class,'storeListResult'])->name('store.list.result')->middleware('manager');
 
+Route::get('manager/checkpoint/download-qrcode/{id}',[ManagerController::class,'downloadQrCodeProcess'])->name('download-qrcode-process')->middleware('manager');
+Route::get('manager/checkpoint/download-qrcode',[ManagerController::class,'downloadQrCodePage'])->name('download-qrcode-page')->middleware('manager');
 Route::get('/manager/edit-store/form',[ManagerController::class,'editStore'])->name('store.edit')->middleware('manager');
 Route::put('/manager/store-list/{id}', [ManagerController::class,'updateStore'])->name('store.update')->middleware('manager');
 Route::get('/manager/store/{id}/history', [ManagerController::class, 'storeHistory'])->name('store.history')->middleware('manager');
-
+Route::get('/manager/edit-checkpoint/result', [ManagerController::class,'editCheckpointResult'])->name('edit-checkpoint-result')->middleware('manager');
 Route::get('/manager/checkpoint', [AQIController::class, 'showAllCheckpoints'])->name('manager.checkpoint-details')->middleware('manager');
-Route::get('/all-checkpoints', [AQIController::class, 'showAllCheckpoints'])->name('all-checkpoints');
-Route::get('/edit-checkpoint/{checkpointId}', [AQIController::class, 'editCheckpoint'])->name('edit.checkpoint');
-Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCheckpoint'])->name('update.checkpoint');
-Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock');
-Route::post('/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock');
+Route::get('/manager/checkpoint-list', [AQIController::class, 'showAllCheckpoints'])->name('all-checkpoints')->middleware('manager');
+Route::get('/manager/edit-checkpoint/{checkpointId}', [AQIController::class, 'editCheckpoint'])->name('edit.checkpoint')->middleware('manager');
+Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCheckpoint'])->name('update.checkpoint')->middleware('manager');
+Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock')->middleware('manager');
+Route::post('/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock')->middleware('admin');
+Route::get('/store/store-home/token',[RedeemController::class,'storeToken']);
+
+
+Route::get('/manager/edit-store/{id}/reset-point',[ManagerController::class,'redirectToResult'])->name('reset.point')->middleware('manager');
+Route::put('/manager/edit-store/{id}/reset-point/process', [ManagerController::class,'storeRedeemToken'])->name('reset')->middleware('manager');
+
+// Route::get('/manager/edit-store/reset-points/{id}',[ManagerController::class,'storeRedeemToken'])->name('store.reset');
+// // Route::get('/store/reset-points/result',function(){
+// //     return view('store.reset_points');
+// // });
+// Route::get('/manager/edit-store/reset-points/{id}',[ManagerController::class,'storeRedeemToken'])->name('store.reset');
+// // Route::get('/store/reset-points/result',[ManagerController::class,'redirectToResult']);
+
+// Route::get('/manager/edit-store/reset-points',function(){
+//     return view('store.reset_points')->name('manager.reset');
+// });
+// Route::post('/manager/edit-store/reset-points/process',[ManagerController::class,'storeRedeemToken'])->name('points.reset');
+// Route::get('/manager/edit-store/reset-points/result' , [ManagerController::class,'redirectToResult']);
+

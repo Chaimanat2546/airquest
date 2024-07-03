@@ -18,8 +18,9 @@ class StoreRedeemedModel extends Model
         'u_id_manager',
 
     ];
+    
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id'); // Assuming the foreign key in the store_redeem_models table is user_id
+        return $this->belongsTo(User::class, 'u_id_store', 'u_id');
     }
 }

@@ -7,13 +7,15 @@
         <div class="header-history-manager">
             <p><b>ประวัติการแลกคะแนน</b></p>
         </div>
-        <div class="frame">
+        <div class="frame-history">
             <div class="scrollbar">
                 <div class="redeem-table">
                     <table>
                         <tbody>
                             @foreach ($storeHistory as $redeem)
-                            <p>เมื่อ {{$redeem->sr_timestamp}} จำนวน {{$redeem->sr_points_redeemed}} คะแนน </p>
+                            <p style="font-size: 95%;">
+                                ได้รับ {{$redeem->sr_points_redeemed}} คะแนน เมื่อ {{$redeem->sr_timestamp}} จากการแลกกับ {{ $redeem->user->u_name }}
+                            </p>
                             @endforeach
                         </tbody>
                     </table>

@@ -22,9 +22,7 @@
             </div>
             <div class="result-box-data">
                 <p>{{Session::get('manager_username')}}</p>
-
             </div>
-
         </div>
         <div class="div-password">
             <div class="header-text-store">
@@ -32,11 +30,8 @@
             </div>
             <div class="result-box-data">
                 <p>{{Session::get('manager_pass')}}</p>
-
             </div>
-
         </div>
-
     </div>
     @endif
     <div class="btn-confirm">

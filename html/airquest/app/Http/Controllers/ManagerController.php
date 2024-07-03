@@ -17,7 +17,7 @@ class ManagerController extends Controller
 {
     public function checkpointQrCodeGenerator($lat, $long)
     {
-        $string = 'http://localhost:8000/tourist/instruction/' . $lat . '/' . $long;
+        $string = 'http://localhost:80/tourist/instruction/' . $lat . '/' . $long;
         $qr_code = QrCode::size(250)
             ->format('png')
             ->style('dot')
@@ -28,6 +28,18 @@ class ManagerController extends Controller
             ->eyeColor(2, 204, 167, 26, 204, 167, 26)
             ->generate($string);
         return $qr_code;
+    }
+    public function downloadQrCodeProcess($id){
+        $checkpoint = CLM::find($id);
+        $qr_code = $this->checkpointQrCodeGenerator($checkpoint->cl_lat, $checkpoint->cl_long);
+        return redirect()->route('download-qrcode-page')
+        ->with('success', true)
+        ->with('checkpoint_name', $checkpoint->cl_name)
+        ->with('Qr', $qr_code);
+    }
+    public function downloadQrCodePage(){
+        return view('manager.qr-download');
+
     }
     public function insertCheckpoint(Request $request)
     {
@@ -50,6 +62,8 @@ class ManagerController extends Controller
         $pass_manager = $request->password;
         $lat = $request->cl_lat;
         $long = $request->cl_long;
+        $lat = number_format($lat, 4, '.', '');
+        $long = number_format($long, 4, '.', '');
         $user_id = Auth::user()->u_id;
         $rg_id = Auth::user()->rg_id;
         if (Hash::check($pass_manager, Auth::user()->password)) {
@@ -160,6 +174,10 @@ class ManagerController extends Controller
     {
         return view('manager.result-create-checkpoint');
     }
+    public function editCheckpointResult()
+    {
+        return view('manager.result-edit-checkpoint');
+    }
 
     public function generatePasswordManager($length = 6)
     {
@@ -201,7 +219,7 @@ class ManagerController extends Controller
     public function updateStore(Request $request, $id)
     {
         $store = User::findOrFail($id);
-        if ($request->has('password')) {
+        if ($request->has('password') && !empty($request->input('password'))) {
             $store->password = Hash::make($request->input('password'));
         }
         if ($request->has('point')) {
@@ -209,14 +227,43 @@ class ManagerController extends Controller
         }
         $store->u_name = $request->input('name');
         $store->save();
-        return redirect('/manager/store-list')->with('success', 'อัปเดตรายละเอียดร้านค้าเรียบร้อยแล้ว');
+        return redirect('/manager/store-list');
     }
 
     public function storeHistory($id)
     {
+        $storeHistory = StoreRedeemedModel::with('user')
+            ->where('u_id_store', $id)
+            ->orderBy('sr_timestamp', 'desc')
+            ->get();
         $store = User::findOrFail($id);
-        $storeHistory = StoreRedeemedModel::where('u_id_store', $id)->get();
-
         return view('manager.manager_history', compact('store', 'storeHistory'));
+    }
+    public function storeRedeemToken($id, Request $request)
+    {
+        
+        $token = $request->input('token');
+        $user = User::find($id);
+        if ($user->u_redeem_token == $token) {
+            $user->u_points = 0;
+            $token_new = $this->generatePasswordManager();
+            $user->u_redeem_token = $token_new;
+            $user->save();
+            
+            return redirect('manager')
+            ->with('success', true)
+            ->with('points',  $user->u_points)
+            ->with('user_name', $user->u_name);
+            
+           
+        }
+        
+        return redirect('/manager/edit-store/reset-points/result')
+            ->with('error', 'InvalidToken')
+            ->with('user_name', $user->u_name);
+    }
+    public function redirectToResult($id){
+        $user = User::find($id);
+        return view('store.reset_points',compact('user'));
     }
 }

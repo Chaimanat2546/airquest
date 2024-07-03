@@ -37,6 +37,7 @@ Instructions | Air Quest
     transform:scale(2);
    }
 </style>
+
 <div class="page">
 <div class="instruction-box">
     <h2>1.ถ่ายภาพให้ได้ใกล้เคียงกับภาพตัวอย่างมากที่สุด
@@ -46,6 +47,26 @@ Instructions | Air Quest
     </h2>
     <img class="template-image" src="{{url($image_path)}}" alt="">
 </div>
-<a href="{{ url('/tourist/camera/'.$lat.'/'.$long) }}" class="btn-next btn-history">ต่อไป</a>
+<form action="{{ url('/tourist/camera/'.$lat.'/'.$long) }}" method="post">
+    @csrf
+    <input name="user_lat" id="user_lat">
+    <input name="user_long" id="user_long">
+    <button type="submit" class="btn-next btn-history">ต่อไป</button>
+</form>
 </div>
+<script>
+    window.onload = getLocation;
+        function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            x.innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function showPosition(position) {
+        document.getElementById("user_lat").value = position.coords.latitude;
+        document.getElementById("user_long").value = position.coords.longitude;
+    }
+</script>
 @endsection

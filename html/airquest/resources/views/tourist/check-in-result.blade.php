@@ -91,6 +91,11 @@ line-height: normal;
     <h1> ขออภัย, ตำแหน่งของคุณไม่ถูกต้อง. </h1>
 </div>
 @endif
+@if(Session::get('error') == 'WrongUserLocation')
+<div>
+    <h1> ขออภัย, คุณอยู่ห่างจากจุด check in มากเกินไป. </h1>
+</div>
+@endif
 @if (Session::get('success')==true)
 <div>
     <p style="color: green;">Check-in สำเร็จที่ {{ Session::get('checkpoint_name')}}</p>

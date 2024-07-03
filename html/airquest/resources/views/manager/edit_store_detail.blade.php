@@ -1,5 +1,4 @@
 @extends('layouts.layout')
-
 @section('content')
 <link rel="stylesheet" href="{{asset('assets/CSS/edit_store_detail.css')}}">
 <div class="store-regis">
@@ -40,17 +39,16 @@
                         <div class="result-box-data">
                             <p>{{ $store->u_points}}</p>
                         </div>
-                        <button class="btn-reset">รีเซ็ต</button>
+                        <button class="btn-reset" type="button" onclick="window.location.href = '{{ route('reset.point', $store->u_id) }}';">รีเซ็ต</button>
                     </div>
                     <div>
-
                         <button type="button" onclick="window.location.href = '{{ route('store.history', $store->u_id) }}';" class="btn-history-store">
                             <i class="fa-solid fa-clock-rotate-left" style="color: black;"></i> ดูประวัติการแลกคะแนน
                         </button>
 
                     </div>
                     <div class="div-btn-lock">
-                        <button class="btn-lock" type="button" onclick="toggleLock({{ $store->u_id }})" name="lock">
+                        <button class="btn-lock" type="button" onclick="toggleLock('{{ $store->u_id }}')" name="lock">
                             @if($store->u_status == 0)
                             <i class="fa-solid fa-lock"></i>
                             @else
@@ -60,7 +58,7 @@
                     </div>
 
                 </div>
-                <div class="btn-confirm">
+                <div class="btn-submit">
                     <button type="submit" id="save-btn" class="btn-store-regis">
                         <b>บันทึก</b>
                     </button>
@@ -70,46 +68,7 @@
         </div>
     </div>
 </div>
-<style>
-    .btn-confirm{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 15%;
-    }
-    .btn-store-regis {
-        padding: 10px 20px;
-        background-color: #4CAF50;
-        color: white;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-    }
 
-    .div-btn-lock {
-        margin-top: 4%;
-        height: 2.5rem;
-        display: flex;
-        align-items: center;
-        text-align: center;
-        justify-content: center;
-    }
-
-    .div-btn-lock i {
-        font-size: large;
-    }
-
-    .btn-lock {
-        border-radius: 10px;
-        width: 20%;
-        margin: 2rem;
-        height: 100%;
-        background: white;
-        border: none;
-        box-shadow: #00000040 0 5px 2px;
-
-    }
-</style>
 <script>
     function editField(fieldId) {
         var field = document.getElementById(fieldId);

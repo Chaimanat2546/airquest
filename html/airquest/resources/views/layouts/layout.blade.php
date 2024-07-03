@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{asset('assets/CSS/manager_regis.css')}}">
     <link rel="stylesheet" href="{{asset('assets/CSS/admin.css')}}">
     <link rel="stylesheet" href="{{asset('assets/CSS/store-regis.css')}}">
-    
+
 
 
 
@@ -115,6 +115,9 @@
         function redirectToStoreList(){
             window.location.href = '/manager/store-list';
         }
+        function redirectToCheckpointList(){
+            window.location.href = '/manager/checkpoint-list';
+        }
         function redirectToCreateStore() {
             window.location.href = '/manager/create-store/form';
         }
@@ -123,12 +126,20 @@
         }
 
         function redirectToEditStore(){
-            window.location.href = '/manager/edit-store/form'
+            window.location.href = '/manager/edit-store/form';
         }
         function redirectToManagerHistory(){
-            window.location.href = '/manager/store-list/manager-history'
+            window.location.href = '/manager/store-list/manager-history';
         }
-
+        function redirectToRoleChecker(){
+            window.location.href = '/role-checker';
+        }
+        function redirectToToken(){
+            window.location.href = '/manager/edit-store/reset-points'
+        }
+        function redirectToFillToken(){
+            window.location.href = '/store/store-home/token'
+        }
     </script>
 </body>
 

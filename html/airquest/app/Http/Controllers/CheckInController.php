@@ -11,18 +11,27 @@ use Illuminate\Support\Facades\Auth;
 
 class CheckInController extends Controller
 {
-    public function camera($lat, $long){
+    public function camera($lat, $long, Request $request){
+        $user_lat = $request->input('user_lat');
+        $user_long = $request->input('user_long');
+        $user_lat = number_format($user_lat, 4, '.', '');
+        $user_long = number_format($user_long, 4, '.', '');
+        $latitude = (float) $lat;
+        $longitude = (float) $long;
+        $distance = abs($user_lat - $latitude) + abs($user_long - $longitude);
         if(CLM::where('cl_lat', $lat)->where('cl_long', $long)->exists()){
-            $checkpoint_id = CLM::where('cl_lat', $lat)->where('cl_long', $long)->value('cl_id');
-            $u_id = Auth::user()->u_id;
-            if(TCM::where('cl_id', $checkpoint_id)->where('u_id', $u_id)->exists()){
-                return redirect('tourist/check-in/result')->with('error','AlreadyCheckIn');
-            }else{
-                $latitude = (float) $lat;
-                $longitude = (float) $long;
-                return view('tourist.camera',compact('latitude', 'longitude'));
-            }
 
+                $checkpoint_id = CLM::where('cl_lat', $lat)->where('cl_long', $long)->value('cl_id');
+                $u_id = Auth::user()->u_id;
+                if($distance < 2){
+                    if(TCM::where('cl_id', $checkpoint_id)->where('u_id', $u_id)->exists()){
+                        return redirect('tourist/check-in/result')->with('error','AlreadyCheckIn');
+                    }else{
+                        return view('tourist.camera',compact('latitude', 'longitude'));
+                    }
+                }else{
+                    return redirect('tourist/check-in/result')->with('error','WrongUserLocation');
+                }
         }else{
             return redirect('tourist/check-in/result')->with('error','WrongLocation');
             }
@@ -31,6 +40,8 @@ class CheckInController extends Controller
 
     public function userCheckIn($lat, $long, Request $request){
         $user_id = Auth::user()->u_id;
+        $lat = number_format($lat, 4, '.', '');
+        $long = number_format($long, 4, '.', '');
         if (!is_numeric($lat) || !is_numeric($long)) {
             abort(400, 'Invalid latitude or longitude');
         }
@@ -94,9 +105,9 @@ class CheckInController extends Controller
         $checkpoint = CLM::find($checkpoint_id);
         $lat = $checkpoint->cl_lat;
         $long = $checkpoint->cl_long;
-       // $data = $this->fetchAQI($lat, $long);
-        //$aqi = $data['current']['pollution']['aqius'];
-        $aqi = 14;
+        $data = $this->fetchAQI($lat, $long);
+        $aqi = $data['current']['pollution']['aqius'];
+        //$aqi = 14;
 
         LDM::create([
             'ld_timestamp' => now()->toDateTimeString(),

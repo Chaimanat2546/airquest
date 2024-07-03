@@ -5,7 +5,8 @@ use App\Models\CheckpointListModel;
 use App\Models\User;
 use App\Models\LocationDataModel;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 class AQIController extends Controller
 {
     public function showInspectResult($id, Request $request)
@@ -33,7 +34,8 @@ class AQIController extends Controller
                   ->orWhere('cl_long', 'LIKE', "%{$search}%");
         }
 
-        $checkpoints = $query->get();
+        $checkpoints = $query->where('rg_id', Auth::user()->rg_id)
+        ->get();
 
         $checkpointsData = $checkpoints->map(function ($checkpoint) {
             $latestData = LocationDataModel::where('cl_id', $checkpoint->cl_id)
@@ -50,6 +52,20 @@ class AQIController extends Controller
         return view('manager.checkpoint-details', compact('checkpointsData', 'search'));
     }
 
+    public function checkpointQrCodeGenerator($lat, $long)
+    {
+        $string = 'http://localhost:8000/tourist/instruction/' . $lat . '/' . $long;
+        $qr_code = QrCode::size(250)
+            ->format('png')
+            ->style('dot')
+            ->eye('circle')
+            ->margin(1)
+            ->eyeColor(0, 204, 167, 26, 204, 167, 26)
+            ->eyeColor(1, 204, 167, 26, 204, 167, 26)
+            ->eyeColor(2, 204, 167, 26, 204, 167, 26)
+            ->generate($string);
+        return $qr_code;
+    }
     public function editCheckpoint($checkpointId)
     {
         $checkpoint = CheckpointListModel::findOrFail($checkpointId);
@@ -59,16 +75,40 @@ class AQIController extends Controller
     public function updateCheckpoint(Request $request, $checkpointId)
     {
         $checkpoint = CheckpointListModel::findOrFail($checkpointId);
-
+        if(Auth::user()->rg_id == $checkpoint->rg_id){
         $validated = $request->validate([
             'cl_name' => 'required|string|max:255',
             'cl_lat' => 'required|numeric',
             'cl_long' => 'required|numeric',
         ]);
-
         $checkpoint->update($validated);
+        $qr_code = $this->checkpointQrCodeGenerator($checkpoint->cl_lat, $checkpoint->cl_long);
+        if ($request->hasFile('upload-image')) {
 
-        return redirect()->route('all-checkpoints')->with('success', 'Checkpoint updated successfully');
+            $image = $request->file('upload-image');
+            $path = public_path() . '/checkpoints/img/' . $checkpoint->cl_lat . '/' . $checkpoint->cl_long . '/';
+            $filename = time() . '.' . 'lat.' . $checkpoint->cl_lat . '.' . 'long.' . $checkpoint->cl_long . '.' . 'u.' . Auth::user()->user_id . '.' . $image->getClientOriginalExtension();
+            $image->move($path, $filename);
+            $image_path = '/checkpoints/img/' . $checkpoint->cl_lat . '/' . $checkpoint->cl_long . '/' . $filename;
+            // $checkpoint->cl_name = $request->input('cl_name');
+            // $checkpoint->cl_lat = $request->input('cl_lat');
+            // $checkpoint->cl_long = $request->input('cl_long');
+            $checkpoint->cl_template_image = $image_path;
+            $checkpoint->save();
+        }
+
+
+        return redirect('/manager/edit-checkpoint/result')
+                ->with('Qr', $qr_code)
+                ->with('success', true)
+                ->with('checkpoint_name', $request->cl_name)
+                ->with('lat', $checkpoint->cl_lat)
+                ->with('long', $checkpoint->cl_long)
+                ->with('image_path', $checkpoint->cl_template_image);
+            }else{
+                return redirect('/manager/edit-checkpoint/result')->with('error', 'คุณไม่มีสิทธิ์ในการแก้ไขข้อมูล');
+            }
+        //return redirect()->route('all-checkpoints')->with('success', 'Checkpoint updated successfully');
     }
     public function showInspectData($checkpointId, Request $request)
     {

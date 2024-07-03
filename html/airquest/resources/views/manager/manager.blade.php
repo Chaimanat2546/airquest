@@ -47,6 +47,13 @@
                                 <b>จัดการรายชื่อร้านค้า</b>
                             </button>
                         </div>
+                        <div>
+                            <button class="btn-new-manager" onclick="redirectToCheckpointList()">
+                                <i class="fa-solid fa-location-dot" style="color: #ffffff;"></i>
+                                &nbsp;
+                                <b>จัดการจุดเช็คอิน</b>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

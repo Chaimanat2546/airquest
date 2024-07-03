@@ -99,6 +99,7 @@ Create Checkpoint | Air Quest
         document.getElementById("cl_lat").value = position.coords.latitude;
         document.getElementById("cl_long").value = position.coords.longitude;
     }
+    // DRAG AND DROP ZONE
     let drop_area = document.getElementById('drop-area');
     let image_input = document.getElementById('input-image');
     let img = document.getElementById('img');

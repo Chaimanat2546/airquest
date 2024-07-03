@@ -5,37 +5,6 @@ All Checkpoints | AirQuest
 @endsection
 
 @section('content')
-
-<link rel="stylesheet" href="{{ asset('assets/css/result.css') }}">
-<div class="all-checkpoints">
-    <h1>จุดเช็คอินทั้งหมด</h1>
-
-    <form action="{{ route('all-checkpoints') }}" method="GET" class="search-form">
-        <input type="text" name="search" placeholder="ค้นหาตามชื่อ, ละติจูด, หรือลองจิจูด" value="{{ $search ?? '' }}">
-        <button type="submit">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-        </button>
-    </form>
-
-    <div class="checkpoints-grid">
-        @foreach($checkpointsData as $data)
-        <div class="checkpoint-card">
-            <img src="{{ asset($data['latest_image'] ?? 'path/to/default/image.jpg') }}" alt="Checkpoint Image" class="checkpoint-image">
-
-            <div class="checkpoint-details">
-                <h3>{{ $data['checkpoint']->cl_name }}</h3>
-                <p><strong>ละติจูด:</strong> {{ $data['checkpoint']->cl_lat }}</p>
-                <p><strong>ลองจิจูด:</strong> {{ $data['checkpoint']->cl_long }}</p>
-                <p><strong>ค่า AQI ล่าสุด:</strong> {{ $data['latest_aqi'] ?? 'ไม่มีข้อมูล' }}</p>
-                <a href="{{ route('edit.checkpoint', ['checkpointId' => $data['checkpoint']->cl_id]) }}" class="button">แก้ไขข้อมูล</a>
-            </div>
-        </div>
-        @endforeach
-    </div>
-</div>
-
 <style>
     .all-checkpoints {
         padding: 20px;
@@ -113,4 +82,34 @@ All Checkpoints | AirQuest
     }
 
 </style>
+<link rel="stylesheet" href="{{ asset('assets/css/result.css') }}">
+<div class="all-checkpoints">
+    <h1>จุดเช็คอินทั้งหมด</h1>
+
+    <form action="{{ route('all-checkpoints') }}" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="ค้นหาตามชื่อ, ละติจูด, หรือลองจิจูด" value="{{ $search ?? '' }}">
+        <button type="submit">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        </button>
+    </form>
+
+    <div class="checkpoints-grid">
+        @foreach($checkpointsData as $data)
+        <div class="checkpoint-card">
+            <img src="{{ asset($data['checkpoint']->cl_template_image ?? 'assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
+
+            <div class="checkpoint-details">
+                <h3>{{ $data['checkpoint']->cl_name }}</h3>
+                <p><strong>ละติจูด:</strong> {{ $data['checkpoint']->cl_lat }}</p>
+                <p><strong>ลองจิจูด:</strong> {{ $data['checkpoint']->cl_long }}</p>
+                <p><strong>ค่า AQI ล่าสุด:</strong> {{ $data['latest_aqi'] ?? 'ไม่มีข้อมูล' }}</p>
+                <a href="{{ route('download-qrcode-process', ['id' => $data['checkpoint']->cl_id]) }}" class="button">ดาวน์โหลด Qr code</a>
+                <a href="{{ route('edit.checkpoint', ['checkpointId' => $data['checkpoint']->cl_id]) }}" class="button">แก้ไขข้อมูล</a>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</div>
 @endsection
