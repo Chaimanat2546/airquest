@@ -18,7 +18,7 @@ class Admin
     {
         if(!Auth::check()){
             return redirect()->route('login');
-        }
+        }else{
 
         $user=Auth::user();
         if($user->u_role_id=='A' && $user->u_status == 1){
@@ -27,5 +27,6 @@ class Admin
         else{
             return redirect()->route('forbidden');
         }
+    }
     }
 }
