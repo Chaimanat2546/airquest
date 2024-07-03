@@ -41,8 +41,6 @@ class LoginController extends Controller
     }
 
     protected function login(Request $request){
-
-
         $credentials = $request->validate([
             'u_username' => 'required',
             'password' => 'required',
