@@ -11,14 +11,14 @@ class RedeemController extends Controller
 {
     public function storeRedeemPage($u_id,$token){
         $user = User::find($u_id);
-        
+
         if($user->u_redeem_token == $token){
         return view('store.redeem', compact('u_id', 'token'));
-        }return redirect('/redeem/result')
+        }return redirect('airquest/redeem/result')
         ->with('error', 'InvalidToken')
         ->with('user_name', $user->u_name)
         ;
-        
+
     }
     public function storeToken(){
         $user_id = Auth::user()->u_id;
@@ -44,17 +44,17 @@ class RedeemController extends Controller
             $store->u_points += $redeem_point;
             $store->save();
             $this->writeTouristRedeemedHistory($user->u_id, $redeem_point);
-            return redirect('/redeem/result')
+            return redirect('airquest/redeem/result')
             ->with('success', true)
             ->with('points', $redeem_point)
             ->with('user_name', $user->u_name);
             }else{
-                return redirect('/redeem/result')
+                return redirect('airquest/redeem/result')
                 ->with('error', 'InvalidRedeemPoint')
                 ->with('user_name', $user->u_name);
             }
         }
-            return redirect('/redeem/result')
+            return redirect('airquest/redeem/result')
             ->with('error', 'NotEnoughPoints')
             ->with('user_name', $user->u_name);
         }return redirect('/redeem/result')

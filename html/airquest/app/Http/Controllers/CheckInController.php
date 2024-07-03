@@ -30,10 +30,10 @@ class CheckInController extends Controller
                         return view('tourist.camera',compact('latitude', 'longitude'));
                     }
                 }else{
-                    return redirect('tourist/check-in/result')->with('error','WrongUserLocation');
+                    return redirect('airquest/tourist/check-in/result')->with('error','WrongUserLocation');
                 }
         }else{
-            return redirect('tourist/check-in/result')->with('error','WrongLocation');
+            return redirect('airquest/tourist/check-in/result')->with('error','WrongLocation');
             }
 
     }
@@ -72,7 +72,7 @@ class CheckInController extends Controller
                         $lat = number_format($lat, 5, '.', '');
                         $long = $checkpoint->cl_long;
                         $long = number_format($long, 5, '.', '');
-                        return redirect('tourist/check-in/result')
+                        return redirect('airquest/tourist/check-in/result')
                         ->with('checkpoint_name',$checkpoint_name)
                         ->with('success',true)
                         ->with('aqi',$aqi)
@@ -134,7 +134,7 @@ class CheckInController extends Controller
             return view('tourist.instruction',compact('lat', 'long', 'image_path'));
             }
         }else{
-            return redirect('tourist/check-in/result')->with('error','WrongLocation');
+            return redirect('airquest/tourist/check-in/result')->with('error','WrongLocation');
         }
     }
 
