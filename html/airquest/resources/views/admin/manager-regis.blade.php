@@ -4,7 +4,7 @@
 <div class="manager-regis">
     <div class="content-manager-regis">
 
-        <form action="{{ route('store_regis') }}" method="POST">
+        <form action="{{ url('/airquest/admin/create-manager/process') }}" method="POST">
             @csrf
 
             <div class="header-text">
