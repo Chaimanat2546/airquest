@@ -17,7 +17,7 @@ class Admin
     public function handle(Request $request, Closure $next): Response
     {
         if(!Auth::check()){
-            return redirect('/airquest/login');
+            return redirect()->route('login');
         }
 
         $user=Auth::user();
