@@ -30,7 +30,7 @@ function thai_month_name($month_number) {
 }
 ?>
 
-    <link rel="stylesheet" href="{{ asset('assets/css/aqi_area.css') }}">
+    <link rel="stylesheet" href="{{ asset('airquest/assets/css/aqi_area.css') }}">
 
 
     <form id="coordinates-form">
