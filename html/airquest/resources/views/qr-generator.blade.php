@@ -27,6 +27,6 @@ Qr Generator | Air Quest
 <h2 class="text-center">กรุณาแสดง Qr code นี้ให้ร้านค้าที่ท่านต้องการแลกคะแนนทำการสแกน</h2>
 <br>
 <div class="qr-frame">{!!$Qr!!}</div>
-<a href="{{url('/role-checker')}}" class="btn-back btn-history" >BACK</a>
+<a href="{{url('airquest/role-checker')}}" class="btn-back btn-history" >BACK</a>
 </div>
 @endsection
