@@ -55,7 +55,7 @@
                     </div>
                 </div>
                 <div class="nav-home">
-                    <a href="{{url('airquest/role-checker')}}" class="home-link">หน้าหลัก</a>
+                    <a href="{{url('/airquest/role-checker')}}" class="home-link">หน้าหลัก</a>
                 </div>
 
                 <div class="nav-download">
