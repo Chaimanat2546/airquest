@@ -82,7 +82,7 @@
 <script>
     function toggleLock(managerId) {
         $.ajax({
-            url: 'airquest/admin/toggle-lock/' + managerId,
+            url: '/admin/toggle-lock/' + managerId,
             type: 'POST',
             headers: {
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
