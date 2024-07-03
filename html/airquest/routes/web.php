@@ -118,7 +118,7 @@ Route::get('locate', function(){
 
 Route::get('/admin/create-manager/form', [AdminController::class,'index'])->middleware('admin');
 
-Route::post('/admin/create-manager/process', [AdminController::class,'insertManager'])->name('store_regis')->middleware('admin');
+Route::post('/airquest/admin/create-manager/process', [AdminController::class,'insertManager'])->name('store_regis')->middleware('admin');
 Route::get('/admin/create-manager/process',function(){
     return redirect('/role-checker');
 });
