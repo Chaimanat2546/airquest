@@ -16,7 +16,7 @@ use App\Http\Controllers\Auth\LoginController;
 Route::get('/', function () {
     return redirect()->route('login');
 });
-Auth::routes();
+//Auth::routes();
 Route::get('/login-store', function(){
     return view('login_store');
 });
