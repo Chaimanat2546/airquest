@@ -55,12 +55,12 @@
                     </div>
                 </div>
                 <div class="nav-home">
-                    <a href="{{url('/role-checker')}}" class="home-link">หน้าหลัก</a>
+                    <a href="{{url('airquest/role-checker')}}" class="home-link">หน้าหลัก</a>
                 </div>
 
                 <div class="nav-download">
                     @if (Auth::user()->u_role_id== 'T')
-                    <a href="{{ url('/search-data') }}" class="download-link">ดู / ดาวน์โหลดข้อมูลพื้นที่ที่ต้องการ</a>
+                    <a href="{{ url('airquest/search-data') }}" class="download-link">ดู / ดาวน์โหลดข้อมูลพื้นที่ที่ต้องการ</a>
                     @elseif (Auth::user()->u_role_id== 'S')
                     <a href="" class="aqi-link">Redeem point</a>
                     @endif
@@ -69,7 +69,7 @@
 
                 <div class="nav-checkAQI">
                     @if (Auth::user()->u_role_id== 'T')
-                    <a href="{{url('/search_AQI')}}" class="aqi-link">ตรวจสอบค่าคุณภาพอากาศ</a>
+                    <a href="{{url('airquest/search_AQI')}}" class="aqi-link">ตรวจสอบค่าคุณภาพอากาศ</a>
                     @elseif (Auth::user()->u_role_id== 'S')
                     <a href="" class="aqi-link">History</a>
                     @endif
