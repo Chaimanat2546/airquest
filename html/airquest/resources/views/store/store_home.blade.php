@@ -77,7 +77,7 @@ Store Home | AirQuest
     <div class="div-btn-store">
         <!-- button redeem -->
         <div>
-            <a class="btn-history" href="{{ url('/store/qr-scanner')  }}" style="text-decoration: none;">
+            <a class="btn-history" href="{{ url('airquest/store/qr-scanner')  }}" style="text-decoration: none;">
                 <i class="fa-solid fa-gift" style="color: #ffffff;"></i>
                 &nbsp;
                 <b>สแกนแลกคะแนน</b>
