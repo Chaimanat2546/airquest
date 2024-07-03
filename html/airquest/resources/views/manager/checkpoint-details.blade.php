@@ -82,11 +82,11 @@ All Checkpoints | AirQuest
     }
 
 </style>
-<link rel="stylesheet" href="{{ asset('assets/css/result.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/result.css') }}">
 <div class="all-checkpoints">
     <h1>จุดเช็คอินทั้งหมด</h1>
 
-    <form action="{{ route('all-checkpoints') }}" method="GET" class="search-form">
+    <form action="{{ url('airquest/manager/checkpoint-list') }}" method="GET" class="search-form">
         <input type="text" name="search" placeholder="ค้นหาตามชื่อ, ละติจูด, หรือลองจิจูด" value="{{ $search ?? '' }}">
         <button type="submit">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -98,7 +98,7 @@ All Checkpoints | AirQuest
     <div class="checkpoints-grid">
         @foreach($checkpointsData as $data)
         <div class="checkpoint-card">
-            <img src="{{ asset($data['checkpoint']->cl_template_image ?? 'assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
+            <img src="{{ asset($data['checkpoint']->cl_template_image ?? 'airquest\assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
 
             <div class="checkpoint-details">
                 <h3>{{ $data['checkpoint']->cl_name }}</h3>

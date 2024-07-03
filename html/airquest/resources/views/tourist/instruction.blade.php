@@ -47,7 +47,7 @@ Instructions | Air Quest
     </h2>
     <img class="template-image" src="{{url($image_path)}}" alt="">
 </div>
-<form action="{{ url('/tourist/camera/'.$lat.'/'.$long) }}" method="post">
+<form action="{{ url('airquest/tourist/camera/'.$lat.'/'.$long) }}" method="post">
     @csrf
     <input name="user_lat" id="user_lat">
     <input name="user_long" id="user_long">

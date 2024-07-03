@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
 @section('content')
-<link rel="stylesheet" href="{{asset('assets/CSS/manager_history.css')}}">
+<link rel="stylesheet" href="{{asset('airquest/assets/CSS/manager_history.css')}}">
 <div class="store-regis">
     <div class="content-manager-history">
         <div class="header-history-manager">

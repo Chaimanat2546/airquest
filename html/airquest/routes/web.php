@@ -129,7 +129,7 @@ Route::get('/manager/create-store/form', function(){
 })->middleware('manager');
 
 Route::get('/manager/create_store/result', [ManagerController::class,'registerResult'])->middleware('manager');
-Route::post('/manager/create_store/process', [ManagerController::class,'insertStore'])->name('create-store')->middleware('manager');
+Route::post('/manager/create-store/process', [ManagerController::class,'insertStore'])->name('create-store')->middleware('manager');
 Route::get('/manager/create_store/process',function(){
     return redirect('/role-checker');
 });

@@ -15,5 +15,5 @@ Not Enuogh Points | Air Quest
 @if(Session::get('success') == true)
 <h1>ยินดีด้วยค่ะ คะแนนจำนวน {{Session::get('points')}} ได้ถูกแลกโดย {{Session::get('user_name')}} แล้ว</h1>
 @endif
-<a href="{{url('/role-checker')}}" class="btn-next btn-history" >BACK</a>
+<a href="{{url('airquest/role-checker')}}" class="btn-next btn-history" >BACK</a>
 @endsection

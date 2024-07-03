@@ -17,7 +17,7 @@ Create Checkpoint result | Air Quest
 
 
 @endif
-<a href="{{url('/role-checker')}}" class="btn-next btn-history" >หน้าหลัก</a>
+<a href="{{url('airquest/role-checker')}}" class="btn-next btn-history" >หน้าหลัก</a>
 </div>
 <script>
     document.getElementById('download-btn').addEventListener('click', function() {

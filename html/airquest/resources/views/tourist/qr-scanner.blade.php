@@ -8,7 +8,7 @@
 
         <div id="reader"></div>
         <div id="result"></div>
-        <a href="{{url('/role-checker')}}" class="btn-next btn-history" >BACK</a>
+        <a href="{{url('airquest/role-checker')}}" class="btn-next btn-history" >BACK</a>
 
         <script>
 

@@ -22,7 +22,7 @@ Create Checkpoint | Air Quest
 <div class="manager-regis">
     <div class="content-manager-regis">
 
-        <form action="{{ route('create-checkpoint') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ url('airquest/manager/create-checkpoint/process') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="header-text">
                 <p><b>กรุณาใส่ชื่อจุดเช็คอิน</b></p>

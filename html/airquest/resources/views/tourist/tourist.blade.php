@@ -95,10 +95,10 @@
                         <div class="point-value">{{ Auth::user()->u_points }}</div>
                     </div>
                         <div>
-                            <a class="btn-check-in" href="{{ url('tourist/qr-scanner') }}"> เช็คอิน </a>
+                            <a class="btn-check-in" href="{{ url('airquest/tourist/qr-scanner') }}"> เช็คอิน </a>
                         </div>
                         <div >
-                            <a class="btn-check-in" id="btn-redeem" href="{{ url('tourist/qr-generator') }}"> แลกคะแนน </a>
+                            <a class="btn-check-in" id="btn-redeem" href="{{ url('airquest/tourist/qr-generator') }}"> แลกคะแนน </a>
                         </div>
     </div>
 @endsection

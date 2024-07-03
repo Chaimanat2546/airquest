@@ -2,9 +2,9 @@
 
 @section('content')
 <div class="frame-reset">
-    
 
-    <form action="{{ route('reset', ['id' => $user->u_id]) }}" method="POST">
+
+    <form action="{{ url('airquest/manager/edit-store/'. $user->u_id .'/reset-point/process') }}" method="POST">
         @csrf
         @method('PUT')
         <div>

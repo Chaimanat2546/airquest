@@ -1,11 +1,11 @@
 @extends('layouts.layout')
 
 @section('content')
-<link rel="stylesheet" href="{{asset('assets/CSS/store_list.css')}}">
+<link rel="stylesheet" href="{{asset('airquest/assets/css/store_list.css')}}">
 <div class="store-regis">
     <div class="content-store-list">
         <div class="div-search">
-            <form action="{{ route('store.list.result') }}" method="GET">
+            <form action="{{ url('airquest/manager/store-list/result') }}" method="GET">
                 <div class="search-store-name">
                     <input type="text" name="search" placeholder="ค้นหาชื่อร้านค้า.." id="store-search-input" value="{{ request('search') }}">
                     <button type="submit">

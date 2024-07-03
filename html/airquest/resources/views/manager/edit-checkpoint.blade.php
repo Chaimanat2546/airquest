@@ -58,7 +58,7 @@ Edit Checkpoint | AirQuest
 <div class="edit-checkpoint">
     <h1>แก้ไขข้อมูลจุดเช็คอิน</h1>
 
-    <form action="{{ route('update.checkpoint', ['checkpointId' => $checkpoint->cl_id]) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('airquest/update-checkpoint/'. $checkpoint->cl_id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="form-group">

@@ -3,7 +3,7 @@
 Store | Air Quest
 @endsection
 @section('content')
-        <form action="{{url('/redeem/'.$u_id.'/'.$token)}}" method="POST">
+        <form action="{{url('airquest/redeem/'.$u_id.'/'.$token)}}" method="POST">
             @csrf
         <input type="text" id="u_id" name="u_id" value="{{$u_id}}" hidden>
         <input type="text" id="token" name="token" value="{{$token}}" hidden>

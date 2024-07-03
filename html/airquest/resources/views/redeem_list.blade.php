@@ -30,7 +30,7 @@ Redeemed List | AirQuest
     </div>
     <div class="btn-back">
         <!-- button home -->
-        <button class="back-button" onclick="window.location.href='/store'">Back</button>
+        <button class="back-button" onclick="window.location.href='airquest/store'">Back</button>
 
     </div>
 </div>

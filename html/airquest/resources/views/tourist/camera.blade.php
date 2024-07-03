@@ -75,7 +75,7 @@ z-index: 1;
         <div id="img-field">
             <label id="btn-snap" for="capture">เปิดกล้องถ่ายภาพ</label>
         <p><img src="" id="img" alt="from phone" style="" hidden><p id="txt-confirm">Use this picture to check-in?</p></p></div>
-        <form action="{{url('/tourist/check-in/'. $latitude .'/' . $longitude)}}" method="POST" id="img-form" enctype="multipart/form-data">
+        <form action="{{url('airquest/tourist/check-in/'. $latitude .'/' . $longitude)}}" method="POST" id="img-form" enctype="multipart/form-data">
             @csrf
         <input type="file" id="capture" accept="image/*" name="upload-image" capture hidden>
 
@@ -85,7 +85,7 @@ z-index: 1;
         </div>
     </form>
 </div>
-    <!--a href="{{url('/tourist/check-in/'. $latitude .'/' .$longitude. '/' . Auth::user()->u_id)}}">TEST</a-->
+    <!--a href="{{url('airquest/tourist/check-in/'. $latitude .'/' .$longitude. '/' . Auth::user()->u_id)}}">TEST</a-->
         <script>
             document.addEventListener('DOMContentLoaded', (ev)=>{
                 let input = document.getElementById('capture');
