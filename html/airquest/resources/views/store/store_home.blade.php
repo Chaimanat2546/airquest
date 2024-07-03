@@ -77,7 +77,7 @@ Store Home | AirQuest
     <div class="div-btn-store">
         <!-- button redeem -->
         <div>
-            <a class="btn-redeem-point" href="{{ url('/store/qr-scanner')  }}">
+            <a class="btn-history" href="{{ url('/store/qr-scanner')  }}" style="text-decoration: none;">
                 <i class="fa-solid fa-gift" style="color: #ffffff;"></i>
                 &nbsp;
                 <b>สแกนแลกคะแนน</b>
@@ -85,15 +85,15 @@ Store Home | AirQuest
         </div>
         <!-- button history -->
         <div>
-            <button class="btn-history" onclick="redirectToRedeemedList()">
+            <button class="btn-history" onclick="redirectToRedeemedList()" style="margin-top: 40px">
                 <i class="fa-solid fa-clock-rotate-left" style="color: #ffffff;"></i>
                 &nbsp;
                 <b>History</b>
             </button>
         </div>
         <div>
-            <button class="btn-token" onclick="redirectToFillToken()"> 
-                <b>กรอก OTP สำหรับแลกคะแนน</b>
+            <button class="btn-history" onclick="redirectToFillToken()" style="margin-top: 40px" title="รับรหัสเพื่อใช้แลกคะแนนกับผู็จัดการ">
+                <b>รับรหัสแลกคะแนน</b>
             </button>
         </div>
     </div>
