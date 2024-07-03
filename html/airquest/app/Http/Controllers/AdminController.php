@@ -137,7 +137,7 @@ class AdminController extends Controller
 
         $manager->save();
 
-        return response()->json(['message' => 'บันทึกข้อมูลเรียบร้อยแล้ว'])->redirect('/airquest/admin');
+        return response()->json(['message' => 'บันทึกข้อมูลเรียบร้อยแล้ว']);
     }
 
     public function admin()

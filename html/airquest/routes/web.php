@@ -139,7 +139,7 @@ Route::get('/admin/manage-manager', [AdminController::class, 'manageManager'])->
 Route::get('/admin/search-manager', [AdminController::class, 'searchManager'])->name('admin.search-manager');
 Route::get('/admin/manager-details/{id}', [AdminController::class, 'showManagerDetails'])->name('admin.manager-details');
 Route::put('/admin/update-manager/{id}', [AdminController::class, 'updateManagerDetails'])->name('admin.update-manager');
-Route::get('/admin', [AdminController::class, 'admin'])->name('admin.admin');
+Route::get('/airquest/admin', [AdminController::class, 'admin'])->name('admin.admin');
 Route::get('/manager/create-checkpoint/form', function(){
     return view('manager.create-checkpoint');
 })->middleware('manager');
