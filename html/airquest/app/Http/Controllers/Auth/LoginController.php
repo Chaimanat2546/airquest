@@ -69,4 +69,8 @@ class LoginController extends Controller
             return redirect('/login-store')->with('error','Invalid Username or Password. Please try again.');
         }
     }
+    public function logout(Request $request) {
+        Auth::logout();
+        return redirect('/login');
+      }
 }
