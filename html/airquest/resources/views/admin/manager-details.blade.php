@@ -1,11 +1,11 @@
 @extends('layouts.layout')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/css/manager-details.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/manager-details.css') }}">
 <div class="store-regis">
     <div class="content-store-list">
         <div>
-            <form id="manager-form" action="{{ route('admin.update-manager', $manager->u_id) }}" method="POST">
+            <form id="manager-form" action="{{ url('/airquest/admin/update-manager/'. $manager->u_id) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <div>
