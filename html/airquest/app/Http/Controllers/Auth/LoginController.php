@@ -27,7 +27,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/role-check';
+    protected $redirectTo = '/airquest/role-check';
 
     /**
      * Create a new controller instance.

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ManagerController;
+use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -19,7 +20,7 @@ Auth::routes();
 Route::get('/login-store', function(){
     return view('login_store');
 });
-
+Route::post('/airquest/login', [LoginController::class, 'login']);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/admin',function(){
