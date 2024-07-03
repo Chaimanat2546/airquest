@@ -54,7 +54,7 @@ Search for location| AirQuest
         searchButton.addEventListener('click', handleSearchButtonClick);
 
         function sendCoordinatesToServer(lat, lng) {
-            const url = '{{ route("search.result") }}' + '?latitude=' + lat + '&longitude=' + lng;
+            const url = '{{ url("airquest/search-result") }}' + '?latitude=' + lat + '&longitude=' + lng;
             window.location.href = url;
         }
 

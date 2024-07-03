@@ -57,7 +57,7 @@ Search for location| AirQuest
 
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = '{{ route("search.aqi.post") }}';
+            form.action = "{{ url('/airquest/search_AQI') }}";
 
             const latField = document.createElement('input');
             latField.type = 'hidden';
