@@ -132,7 +132,7 @@ class AQIController extends Controller
     }
     public function showSearchForm()
     {
-        return view('aqi.search_aqi');
+        return view('aqi.search_AQI');
     }
     public function showSearchResult(Request $request)
     {
