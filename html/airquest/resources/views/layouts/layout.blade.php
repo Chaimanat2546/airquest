@@ -95,50 +95,50 @@
         });
 
         function redirectToRedeemedList() {
-            window.location.href = url('/redeemed_list');
+            window.location.href = '/airquest/redeemed_list';
         }
 
         function redirectToAqiSearch() {
-            window.location.href = '/search_AQI';
+            window.location.href = '/airquest/search_AQI';
         }
 
         function redirectToManagerRegis() {
-            window.location.href = '/admin/create-manager/form';
+            window.location.href = '/airquest/admin/create-manager/form';
         }
 
         function redirectToStoreRegister() {
-            window.location.href = '/admin/create-manager/process';
+            window.location.href = '/airquest/admin/create-manager/process';
         }
         function redirectToManagerList() {
-            window.location.href = '/admin/manage-manager';
+            window.location.href = '/airquest/admin/manage-manager';
         }
         function redirectToStoreList(){
-            window.location.href = '/manager/store-list';
+            window.location.href = '/airquest/manager/store-list';
         }
         function redirectToCheckpointList(){
-            window.location.href = '/manager/checkpoint-list';
+            window.location.href = '/airquest/manager/checkpoint-list';
         }
         function redirectToCreateStore() {
-            window.location.href = '/manager/create-store/form';
+            window.location.href = '/airquest/manager/create-store/form';
         }
         function redirectToCreateCheckpoint() {
-            window.location.href = '/manager/create-checkpoint/form';
+            window.location.href = '/airquest/manager/create-checkpoint/form';
         }
 
         function redirectToEditStore(){
-            window.location.href = '/manager/edit-store/form';
+            window.location.href = '/airquest/manager/edit-store/form';
         }
         function redirectToManagerHistory(){
-            window.location.href = '/manager/store-list/manager-history';
+            window.location.href = '/airquest/manager/store-list/manager-history';
         }
         function redirectToRoleChecker(){
-            window.location.href = '/role-checker';
+            window.location.href = '/airquest/role-checker';
         }
         function redirectToToken(){
-            window.location.href = '/manager/edit-store/reset-points'
+            window.location.href = '/airquest/manager/edit-store/reset-points'
         }
         function redirectToFillToken(){
-            window.location.href = '/store/store-home/token'
+            window.location.href = '/airquest/store/store-home/token'
         }
     </script>
 </body>
