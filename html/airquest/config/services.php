@@ -37,12 +37,12 @@ return [
     'facebook' => [
         'client_id' => env('FACEBOOK_CLIENT_ID'),
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect' => 'http://localhost/auth/facebook/callback',
+        'redirect' => 'https://prepro.informatics.buu.ac.th/airquest/auth/facebook/callback',
     ],
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-       'redirect' => 'http://localhost/auth/google/callback',
+       'redirect' => 'https://prepro.informatics.buu.ac.th/airquest/auth/google/callback',
     ],
 
 ];
