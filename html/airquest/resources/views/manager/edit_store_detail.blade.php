@@ -29,7 +29,7 @@
                         <p><b>Password</b></p>
                     </div>
                     <div class="result-box-data">
-                        <input type="text" id="password1" name="password" placeholder="••••••••" value="" readonly>
+                        <input type="password" id="password1" name="password" placeholder="••••••••" value="" readonly>
                         <i class="fas fa-pencil-alt edit-icon" onclick="editField('password1')"></i>
                     </div>
                 </div>
