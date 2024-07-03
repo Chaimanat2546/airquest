@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/css/manage_manager.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/manage_manager.css') }}">
 <div class="store-regis">
     <div class="content-store-list">
         <div class="div-search">
@@ -53,7 +53,7 @@ $(document).ready(function() {
     // การคลิกที่ชื่อ manager
     $(document).on('click', '.name', function() {
         var managerId = $(this).data('manager-id');
-        window.location.href = "{{ url('admin/manager-details') }}/" + managerId;
+        window.location.href = "{{ url('airquest/admin/manager-details') }}/" + managerId;
     });
 });
 </script>
