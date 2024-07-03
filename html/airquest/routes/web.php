@@ -160,7 +160,7 @@ Route::get('/manager/checkpoint-list', [AQIController::class, 'showAllCheckpoint
 Route::get('/manager/edit-checkpoint/{checkpointId}', [AQIController::class, 'editCheckpoint'])->name('edit.checkpoint')->middleware('manager');
 Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCheckpoint'])->name('update.checkpoint')->middleware('manager');
 Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock')->middleware('manager');
-Route::post('airquest/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock')->middleware('admin');
+Route::post('/airquest/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock')->middleware('admin');
 Route::get('/store/store-home/token',[RedeemController::class,'storeToken']);
 
 
