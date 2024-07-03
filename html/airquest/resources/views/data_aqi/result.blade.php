@@ -5,7 +5,7 @@ Checkpoint Details | AirQuest
 @endsection
 
 @section('content')
-<link rel="stylesheet" href="{{ asset('assets/css/result.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/result.css') }}">
 <div class="details">
     <div class="checkpoint-details">
         <img id="image" src="{{ asset($latestData->ld_image_path ?? 'path/to/default/image.jpg') }}" alt="Checkpoint Image" class="checkpoint-image">

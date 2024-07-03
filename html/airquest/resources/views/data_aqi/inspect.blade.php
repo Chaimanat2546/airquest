@@ -4,7 +4,7 @@
     Inspect Checkpoint Data | AirQuest
 @endsection
 
-<link rel="stylesheet" href="{{ asset('assets/css/inspect.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/inspect.css') }}">
 
 @section('content')
 @php

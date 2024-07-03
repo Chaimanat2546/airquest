@@ -8,7 +8,7 @@ Search Result | AirQuest
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="{{ asset('assets/css/search_result.css') }}">
+<link rel="stylesheet" href="{{ asset('airquest/assets/css/search_result.css') }}">
 <div class="title" >
     <h1 id="title">ตำแหน่งที่ใกล้ที่สุด</h1>
     <div class="coordinates">
