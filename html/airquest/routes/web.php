@@ -16,11 +16,11 @@ use App\Http\Controllers\Auth\LoginController;
 Route::get('/', function () {
     return redirect()->route('login');
 });
-//Auth::routes();
+Auth::routes();
 Route::get('/login-store', function(){
     return view('login_store');
 });
-Route::get('/login', [LoginController::class, 'login'])->name('login');
+//Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/airquest/login', [LoginController::class, 'login']);
 Route::post('/airquest/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
