@@ -95,7 +95,7 @@
         });
 
         function redirectToRedeemedList() {
-            window.location.href = '/redeemed_list';
+            window.location.href = url('/redeemed_list');
         }
 
         function redirectToAqiSearch() {

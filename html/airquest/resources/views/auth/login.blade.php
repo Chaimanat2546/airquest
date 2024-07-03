@@ -55,7 +55,7 @@
 </style>
 <script>
     function redirectToLogin() {
-        window.location.href = '/login-store';
+        window.location.href = url('/login-store');
     }
 </script>
 
