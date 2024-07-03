@@ -46,7 +46,7 @@
                     <span class="username">{{ Auth::user()->u_name }}</span>
                     <i class="fa-solid fa-chevron-down profile-arrow" id="dropdown-logout"></i>
                     <div class="dropdown-content">
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        <form id="logout-form" action="{{ url('/airquest/logout') }}" method="POST" class="d-none">
                             @csrf
                             <button type="submit" class="btn btn-link logout-btn">ออกจากระบบ</button>
                         </form>
