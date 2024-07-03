@@ -19,7 +19,7 @@
         </div>
         <div class="login-store-button">
             <p style="color: red;font-size:16px">{{ Session::get('error')}}</p>
-            <form method="POST" action="{{ route('login') }}">
+            <form method="POST" action="{{ url('/airquest/login') }}">
                 @csrf
                 <!-- /*frame button login */ -->
                 <div class="div-user">

@@ -20,7 +20,7 @@ Auth::routes();
 Route::get('/login-store', function(){
     return view('login_store');
 });
-//Route::post('login', [LoginController::class, 'login']);
+Route::post('/airquest/login', [LoginController::class, 'login']);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::get('/admin',function(){
