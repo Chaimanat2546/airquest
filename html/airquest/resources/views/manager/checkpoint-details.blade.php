@@ -98,7 +98,7 @@ All Checkpoints | AirQuest
     <div class="checkpoints-grid">
         @foreach($checkpointsData as $data)
         <div class="checkpoint-card">
-            <img src="{{ asset($data['checkpoint']->cl_template_image ?? 'airquest\assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
+            <img src="{{ asset("/airquest/" .$data['checkpoint']->cl_template_image ?? 'airquest\assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
 
             <div class="checkpoint-details">
                 <h3>{{ $data['checkpoint']->cl_name }}</h3>
