@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 @section('content')
-<link rel="stylesheet" href="{{asset('assets/CSS/edit_store_detail.css')}}">
+<link rel="stylesheet" href="{{asset('airquest/assets/CSS/edit_store_detail.css')}}">
 <div class="store-regis">
     <div class="content-store-list">
         <div>
