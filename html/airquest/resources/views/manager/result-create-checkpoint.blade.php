@@ -9,7 +9,7 @@ Create Checkpoint result | Air Quest
     <h2>ชื่อจุดเช็คอิน : <div id="checkpoint_name">{{ Session::get('checkpoint_name') }}</div></h2>
     <h2>latitude, longitude : {{ Session::get('lat') }}, {{ Session::get('long') }}</h2>
     <h2>ภาพตัวอย่าง : </h2>
-    <img src="{{asset(Session::get('image_path'))}}" alt="ภาพตัวอย่างของจุดเช็คอิน" style="width: 300px; height:180px;">
+    <img src="{{  asset("/airquest/" . Session::get('image_path'))}}" alt="ภาพตัวอย่างของจุดเช็คอิน" style="width: 300px; height:180px;">
     <h2>QR code เพื่อใช้ในการเช็คอิน</h2>
     <img id="qr-code" src="data:image/png;base64, {!! base64_encode(Session::get('Qr')) !!}" alt="Qr code">
     <button id="download-btn" class="btn-history">ดาวน์โหลด QR Code</button>

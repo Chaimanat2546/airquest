@@ -162,8 +162,6 @@ Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCh
 Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock')->middleware('manager');
 Route::post('/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock')->middleware('admin');
 Route::get('/store/store-home/token',[RedeemController::class,'storeToken']);
-
-
 Route::get('/manager/edit-store/{id}/reset-point',[ManagerController::class,'redirectToResult'])->name('reset.point')->middleware('manager');
 Route::put('/manager/edit-store/{id}/reset-point/process', [ManagerController::class,'storeRedeemToken'])->name('reset')->middleware('manager');
 
