@@ -102,7 +102,7 @@ line-height: normal;
 </div>
 <div><h1 class="aqi-value">AQI : {{ Session::get('aqi') }}</h1></div>
 <div class="image-data-frame">
-        <img class="imageframe" src="{{ Session::get('image_path') }}" alt="">
+        <img class="imageframe" src="{{ "/airquest/" . Session::get('image_path') }}" alt="">
     <div class="image-information-content">
         <p>ผู้ถ่ายภาพ : {{ Session::get('photographer') }}</p>
         <p>วัน/เวลา : {{ Session::get('datetime') }}</p>

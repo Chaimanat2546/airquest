@@ -45,7 +45,7 @@ Instructions | Air Quest
             (ใกล้เคียงในทีนี้หมายถึงมุมกล้อง และทิศทางเท่านั้น ไม่รวมถึงองค์ประกอบอื่นๆในภาพที่อาจมีการเปลี่ยนแปลงตามกาลเวลา)
         </h4>
     </h2>
-    <img class="template-image" src="{{url($image_path)}}" alt="">
+    <img class="template-image" src="{{url("/airquest/" .$image_path)}}" alt="">
 </div>
 <form action="{{ url('airquest/tourist/camera/'.$lat.'/'.$long) }}" method="post">
     @csrf
