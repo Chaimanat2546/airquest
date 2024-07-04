@@ -39,7 +39,7 @@
                         <div class="result-box-data">
                             <p>{{ $store->u_points}}</p>
                         </div>
-                        <button class="btn-reset" type="button" onclick="window.location.href = '{{ route('reset.point', $store->u_id) }}';">รีเซ็ต</button>
+                        <button class="btn-reset" type="button" onclick="window.location.href = '{{ url('airquest/manager/edit-store/'.$store->u_id.'/reset-point') }}';">รีเซ็ต</button>
                     </div>
                     <div>
                         <button type="button" onclick="window.location.href = '{{ route('store.history', $store->u_id) }}';" class="btn-history-store">
