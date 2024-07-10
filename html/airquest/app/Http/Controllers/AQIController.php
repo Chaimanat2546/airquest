@@ -7,6 +7,12 @@ use App\Models\LocationDataModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use App\Http\Controllers\excel\ExcelController;
+use Illuminate\Support\Facades\App;
+use App\Exports\LocationDataExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
+
 class AQIController extends Controller
 {
     public function showInspectResult($id, Request $request)
@@ -130,9 +136,78 @@ class AQIController extends Controller
 
         return view('data_aqi.inspect', compact('checkpoint', 'dataWithUsers', 'startDate', 'endDate'));
     }
+
+    public function downloadInspectData($checkpointId, Request $request)
+    {
+        $startDate = $request->query('start_date');
+        $endDate = $request->query('end_date');
+
+        $checkpoint = CheckpointListModel::findOrFail($checkpointId);
+
+        $data = LocationDataModel::where('cl_id', $checkpointId)
+            ->whereBetween('ld_timestamp', [$startDate, $endDate])
+            ->orderBy('ld_timestamp', 'asc')
+            ->get(['ld_timestamp', 'ld_aqi_value','ld_hu_value',
+        'ld_tp_value',
+        'ld_pr_value',
+        'ld_ws_value',
+        'ld_wd_value', 'ld_image_title', 'u_id', 'cl_id']);
+
+        $dataWithUsers = $data->map(function ($item) {
+            $user = User::find($item->u_id);
+            $item->u_id = $user ? $user->u_name : 'Unknown';
+            return $item;
+        });
+        $dataWithCheckpointName = $dataWithUsers->map(function ($item) {
+            $checkpoint = CheckpointListModel::find($item->cl_id);
+            $item->cl_id = $checkpoint ? $checkpoint->cl_name : 'Unknown';
+            return $item;
+        });
+        $data_image_path = LocationDataModel::where('cl_id', $checkpointId)
+        ->whereBetween('ld_timestamp', [$startDate, $endDate])
+        ->orderBy('ld_timestamp', 'asc')
+        ->get(['ld_image_path']);
+
+        $export = new LocationDataExport($dataWithCheckpointName);
+        //Excel::download($export, $checkpoint->cl_name . '.' . $startDate . '-' . $endDate . '.xlsx');
+        $excelPath = '/temp/'.$checkpoint->cl_name . '.' . $startDate . '-' . $endDate . '.xlsx';
+        Excel::store($export, $excelPath);        $zip = new ZipController();
+        $file = $zip->createZip($data_image_path, $checkpoint->cl_name, $startDate, $endDate, $excelPath);
+        Storage::delete($excelPath);
+
+    return $file;
+
+    }
+    public function downloadOnlyInspectData($id)
+    {
+        $Location = LocationDataModel::find($id);
+        $checkpoint = CheckpointListModel::find($Location->cl_id);
+        $data_image_path = $Location->ld_image_path;
+        $export = new LocationDataExport($Location);
+        $excelPath = '/temp/inspect/'.$checkpoint->cl_name .'141'. '.xlsx';
+        Excel::store($export, $excelPath);
+        $zip = new ZipController();
+        $file = $zip->createZipOnlyInspect($data_image_path, $checkpoint->cl_name, $excelPath);
+        Storage::delete($excelPath);
+        //$data->get(['ld_timestamp', 'ld_aqi_value', 'ld_image_title', 'u_id', 'cl_id']);
+        //$user = User::find($data->u_id);
+        //$data->u_id = $user ? $user->u_name : 'Unknown';
+        //$data->cl_id = $checkpoint ? $checkpoint->cl_name : 'Unknown';
+        //$data_array = array(['u_id' => $data->u_id,'ld_timestamp' => $data->ld_timestamp]);
+        // $datetimeFormat = 'Y-m-d H:i:s';
+        // $date = new \DateTime();
+        // $date->setTimestamp($data->ld_timestamp);
+        // $date->format( $datetimeFormat);
+        //Excel::download($export, $checkpoint->cl_name . '.' . $startDate . '-' . $endDate . '.xlsx');
+        //$excelPath = '/temp/'.$checkpoint->cl_name . '.' . $date . '.xlsx';
+
+    return $file;
+
+    }
+
     public function showSearchForm()
     {
-        return view('aqi.search_AQI');
+        return view('aqi.search_aqi');
     }
     public function showSearchResult(Request $request)
     {

@@ -3,6 +3,8 @@
 Open Camera | Air Quest
 @endsection
 @section('content')
+<script src="https://kit.fontawesome.com/2412bed399.js" crossorigin="anonymous"></script>
+
     <style>
         .page{
         display: flex;
@@ -40,14 +42,23 @@ Open Camera | Air Quest
         }
         #txt-confirm{
             position: absolute;
-            right:0;
+            left:0;
             writing-mode: vertical-rl;
-        text-orientation: mixed;
-display: none;
-z-index: 1;
+            text-orientation: mixed;
+            display: none;
+            z-index: 1;
+            color: white;
+            text-shadow:
+                -2px -2px 0 black,
+                2px -2px 0 black,
+                -2px  2px 0 black,
+                2px  2px 0 black;
+            font-size: 2em;
+            margin-left: 1.5em;
         }
         #img{
             max-width: 100%;
+            max-height: 100%;
             height: auto;
             transform: rotate(90deg);
             z-index: 0;
@@ -56,6 +67,7 @@ z-index: 1;
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-direction: column;
             margin-bottom: 50px;
             width:800px; height:600px;
         }
@@ -67,25 +79,28 @@ z-index: 1;
         }
         .btn-zone{
             margin-top:50px;
-        }
 
+        }
     </style>
     <div class="page">
 
         <div id="img-field">
-            <label id="btn-snap" for="capture">เปิดกล้องถ่ายภาพ</label>
-        <p><img src="" id="img" alt="from phone" style="" hidden><p id="txt-confirm">Use this picture to check-in?</p></p></div>
-        <form action="{{url('airquest/tourist/check-in/'. $latitude .'/' . $longitude)}}" method="POST" id="img-form" enctype="multipart/form-data">
+            <label id="btn-snap" for="capture"><i class="fa-solid fa-camera" style="font-size: 4rem;"></i></label>
+            <div>
+                <h1 style="margin:1rem;">กดเพื่อเปิดกล้อง</h1>
+        </div>
+        <p><img src="" id="img" alt="from phone"  hidden><p id="txt-confirm">ต้องการใช้ภาพนี้ใช่ไหม</p></p></div>
+        <form action="{{url('/tourist/check-in/'. $latitude .'/' . $longitude)}}" method="POST" id="img-form" enctype="multipart/form-data">
             @csrf
         <input type="file" id="capture" accept="image/*" name="upload-image" capture hidden>
 
         <div class="btn-zone">
-        <button id="btn-cancel" type="reset" hidden><i class="fa-solid fa-xmark fa-rotate-90" style="font-size: 80px"></i></button>
-        <button id="btn-confirm" type="submit" hidden><i class="fa-solid fa-check fa-rotate-90" style="font-size: 80px"></i></button>
+        <button id="btn-cancel" type="reset" hidden><i class="fa-solid fa-xmark fa-rotate-90" style="font-size: 80px; color:black;"></i></button>
+        <button id="btn-confirm" type="submit" hidden><i class="fa-solid fa-check fa-rotate-90" style="font-size: 80px; color:black;"></i></button>
         </div>
     </form>
 </div>
-    <!--a href="{{url('airquest/tourist/check-in/'. $latitude .'/' .$longitude. '/' . Auth::user()->u_id)}}">TEST</a-->
+    <!--a href="{{url('/tourist/check-in/'. $latitude .'/' .$longitude. '/' . Auth::user()->u_id)}}">TEST</a-->
         <script>
             document.addEventListener('DOMContentLoaded', (ev)=>{
                 let input = document.getElementById('capture');

@@ -6,7 +6,7 @@ Search for location| AirQuest
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="{{ asset('airquest/assets/css/search_AQI.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/search_aqi.css') }}">
 <script>
     async function init() {
         await customElements.whenDefined('gmp-map');
@@ -57,7 +57,7 @@ Search for location| AirQuest
 
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = "{{ url('/airquest/search_AQI') }}";
+            form.action = '{{ route("search.aqi.post") }}';
 
             const latField = document.createElement('input');
             latField.type = 'hidden';

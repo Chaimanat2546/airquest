@@ -11,14 +11,14 @@ class RedeemController extends Controller
 {
     public function storeRedeemPage($u_id,$token){
         $user = User::find($u_id);
-
+        
         if($user->u_redeem_token == $token){
         return view('store.redeem', compact('u_id', 'token'));
         }return redirect('/redeem/result')
         ->with('error', 'InvalidToken')
         ->with('user_name', $user->u_name)
         ;
-
+        
     }
     public function storeToken(){
         $user_id = Auth::user()->u_id;

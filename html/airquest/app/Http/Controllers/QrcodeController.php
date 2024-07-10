@@ -15,7 +15,7 @@ class QrcodeController extends Controller
         $user = User::find($u_id);
         $user->u_redeem_token = $token;
         $user->save();
-        $string = 'https://prepro.informatics.buu.ac.th/airquest/redeem/'.$u_id.'/'.$token;
+        $string = 'http://localhost:8000/redeem/'.$u_id.'/'.$token;
         $qr_code = QrCode::size(250)
         ->style('dot')
         ->eye('circle')

@@ -53,12 +53,46 @@ Edit Checkpoint | AirQuest
     justify-content: center;
 
 }
+.btn-filled{
+    padding: 10px 10px;
+
+    border: 2px solid #2c2c2c;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+    width:100%;
+    margin-top: 20px;
+   }
+   .btn-hollow{
+    padding: 10px 10px;
+
+    border: 2px solid #2c2c2c;
+    background-color: #1a1a1a00;
+    color: #000000;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+    width:100%;
+    margin-top: 20px;
+   }
 </style>
 <div class="page">
-<div class="edit-checkpoint">
+<div class="edit-checkpoint" style="max-width: 80">
     <h1>แก้ไขข้อมูลจุดเช็คอิน</h1>
 
-    <form action="{{ route('airquest/update-checkpoint/'. $checkpoint->cl_id) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('update.checkpoint', ['checkpointId' => $checkpoint->cl_id]) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="form-group">
@@ -88,7 +122,7 @@ Edit Checkpoint | AirQuest
             </label>
         </div>
 
-        <button type="submit" class="button">บันทึกการเปลี่ยนแปลง</button>
+        <button type="submit" class="btn-filled">บันทึกการเปลี่ยนแปลง</button>
     </form>
 </div>
 </div>

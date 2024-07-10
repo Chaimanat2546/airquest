@@ -1,26 +1,26 @@
 @extends('layouts.layout')
 
 @section('content')
-<link rel="stylesheet" href="{{asset('airquest/assets/css/store_list.css')}}">
-<div class="store-regis">
-    <div class="content-store-list">
+<link rel="stylesheet" href="{{asset('assets/CSS/store_list.css')}}">
+<div class="">
+    <div class="table-store-name">
         <div class="div-search">
-            <form action="{{ url('airquest/manager/store-list/result') }}" method="GET">
+            <form action="{{ route('store.list.result') }}" method="GET">
                 <div class="search-store-name">
                     <input type="text" name="search" placeholder="ค้นหาชื่อร้านค้า.." id="store-search-input" value="{{ request('search') }}">
-                    <button type="submit">
+                    <button class="btn-search" type="submit">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                 </div>
             </form>
         </div>
-        <div>
+        <div >
             <div class="header-text-store">
                 <p><b>ชื่อร้านค้า</b></p>
             </div>
             <div class="scrollbar">
                 <div class="store-list">
-                    <form action="{{ url('airquest/manager/edit-store/form') }}" method="GET" id="store-select-form" >
+                    <form action="{{ route('store.edit') }}" method="GET" id="store-select-form" >
                         <input type="hidden" id="selected_store_id" name="store_id">
                         @foreach ($userStore as $store)
                         <div class="store-item" onclick="selectStore(event, '{{ $store->u_id}}')">

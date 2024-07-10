@@ -6,12 +6,19 @@ AQI in area | AirQuest
 
 @section('content')
 <?php
-setlocale(LC_ALL, 'th_TH');
+// ตั้งค่า locale เป็นภาษาไทย
+setlocale(LC_ALL, 'th_TH.utf8');
+
+// ตั้งค่า timezone เป็นประเทศไทย
+date_default_timezone_set('Asia/Bangkok');
+
 $today = new DateTime();
-$formattedDate = $today->format('j ') . thai_month_name($today->format('n')) ;
+$formattedDate = $today->format('j ') . thai_month_name($today->format('n')) . ' ' . ($today->format('Y') + 543);
 $formattedTime = $today->format('H:i น.');
 $formattedDateTime = $formattedDate . ' ' . $formattedTime;
-function thai_month_name($month_number) {
+
+function thai_month_name($month_number)
+{
     $thai_month_names = array(
         "1" => "มกราคม",
         "2" => "กุมภาพันธ์",
@@ -29,29 +36,46 @@ function thai_month_name($month_number) {
     return $thai_month_names[$month_number];
 }
 ?>
+<link rel="stylesheet" href="{{ asset('assets/css/aqi_area.css') }}">
+<script src="https://kit.fontawesome.com/2412bed399.js" crossorigin="anonymous"></script>
 
-    <link rel="stylesheet" href="{{ asset('airquest/assets/css/aqi_area.css') }}">
-
-
-    <form id="coordinates-form">
+<form id="coordinates-form">
     <input type="hidden" id="latitude" value="{{ $latitude ?? '' }}">
 
     <input type="hidden" id="longitude" value="{{ $longitude ?? '' }}">
-    </form>
+</form>
 
-    <div id="aqi-display">
-            <p id="location"></p>
-            <div class="aqi">
-                <div id="aqi-value"></div>
-                <div id="aqi-level" class="aqi-level"></div>
-            </div>
-            <div class="date">
-                <p class="date-time" font-size="18px"><?php echo 'ข้อมูลวันที่ ' . $formattedDate . ' , ' . $formattedTime; ?></p>
-            </div>
-
-            <div class="recommendation"></div>
-            <button class="back-button" onclick="window.location.href='/search_AQI'">กลับ</button>
+<div id="display">
+    <h1 id="location"></h1>
+    <div class="date">
+        <p class="date-time" font-size="18px"><?php echo $formattedDate . ' , ' . $formattedTime; ?></p>
     </div>
-    <script src="{{ asset('airquest/assets/script/aqi_area.js') }}"></script>
+    <div class="icon">
+        <div id="weather-icon"></div>
+    </div>
+    <div class="box">
+        <div id="aqi-level" class="aqi-level"></div>
+        <div class="dashbord">
+            <div class="group">
+                <p>AQI</p>
+                <div id="aqi-value"></div>
+            </div>
+            <div class="group">
+                <p><i class="fa-solid fa-temperature-low"></i></p>
+                <div id="tp"></div>
+            </div>
+            <div class="group">
+                <p><i class="fa-solid fa-wind"></i></p>
+                <div id="ws"></div>
+            </div>
+        </div>
+        <div class="recommendation"></div>
+    </div>
+    <div class="button-container">
+        <button class="button" onclick="window.location.href='/tourist'"><i class="fa-solid fa-house"></i></button>
+    </div>
+</div>
+</div>
+<script src="{{ asset('assets/script/aqi_area.js') }}"></script>
 
 @endsection

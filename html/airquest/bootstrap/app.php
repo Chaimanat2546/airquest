@@ -32,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
             RoleChecker::class,
         ]);
         $middleware->alias(['socialite' => Laravel\Socialite\Facades\Socialite::class]);
+        $middleware->alias(['Excel' => Maatwebsite\Excel\Facades\Excel::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

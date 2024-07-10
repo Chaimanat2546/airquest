@@ -30,10 +30,10 @@ class CheckInController extends Controller
                         return view('tourist.camera',compact('latitude', 'longitude'));
                     }
                 }else{
-                    return redirect('/tourist/check-in/result')->with('error','WrongUserLocation');
+                    return redirect('tourist/check-in/result')->with('error','WrongUserLocation');
                 }
         }else{
-            return redirect('/tourist/check-in/result')->with('error','WrongLocation');
+            return redirect('tourist/check-in/result')->with('error','WrongLocation');
             }
 
     }
@@ -72,10 +72,12 @@ class CheckInController extends Controller
                         $lat = number_format($lat, 5, '.', '');
                         $long = $checkpoint->cl_long;
                         $long = number_format($long, 5, '.', '');
-                        return redirect('/tourist/check-in/result')
+                        return redirect('tourist/check-in/result')
                         ->with('checkpoint_name',$checkpoint_name)
                         ->with('success',true)
                         ->with('aqi',$aqi)
+                        ->with('hu', $ld->ld_hu_value)
+                        ->with('tp', $ld->ld_tp_value)
                         ->with('datetime',$datetime)
                         ->with('photographer',$photographer)
                         ->with('image_path',$image_path)
@@ -108,11 +110,22 @@ class CheckInController extends Controller
         $data = $this->fetchAQI($lat, $long);
         $aqi = $data['current']['pollution']['aqius'];
         //$aqi = 14;
+        $hu = $data['current']['weather']['hu'];
+        $tp = $data['current']['weather']['tp'];
+        $pr = $data['current']['weather']['pr'];
+        $ws = $data['current']['weather']['ws'];
+        $wd = $data['current']['weather']['wd'];
+
 
         LDM::create([
             'ld_timestamp' => now()->toDateTimeString(),
             'ld_image_path' => $image_path,
             'ld_aqi_value' => $aqi,
+            'ld_hu_value' => $hu,
+            'ld_tp_value' => $tp,
+            'ld_pr_value' => $pr,
+            'ld_ws_value' => $ws,
+            'ld_wd_value' => $wd,
             'ld_image_title' => $filename,
             'u_id' => $user_id,
             'cl_id' => $checkpoint_id,
@@ -134,7 +147,7 @@ class CheckInController extends Controller
             return view('tourist.instruction',compact('lat', 'long', 'image_path'));
             }
         }else{
-            return redirect('/tourist/check-in/result')->with('error','WrongLocation');
+            return redirect('tourist/check-in/result')->with('error','WrongLocation');
         }
     }
 

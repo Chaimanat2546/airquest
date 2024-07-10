@@ -16,6 +16,11 @@ return new class extends Migration
             $table->timestamp('ld_timestamp');
             $table->string('ld_image_path');
             $table->integer('ld_aqi_value');
+            $table->integer('ld_hu_value');
+            $table->integer('ld_tp_value');
+            $table->integer('ld_pr_value');
+            $table->float('ld_ws_value');
+            $table->integer('ld_wd_value');
             $table->string('ld_image_title');
             $table->unsignedBigInteger('u_id');
             $table->foreign('u_id')->references('u_id')->on('aq_users');
@@ -32,5 +37,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('aq_location_data');
     }
-    
+
 };

@@ -5,7 +5,7 @@ Already Check-in | Air Quest
 @section('content')
 <div>
     <h1> Sorry, but you already checked in at this place. </h1>
-    <a class="btn-redeem" href="{{ url('airquest/') }}">
+    <a class="btn-redeem" href="{{ url('/') }}">
         &nbsp;
         <b>HOME</b>
     </a>

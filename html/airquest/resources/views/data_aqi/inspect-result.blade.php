@@ -4,7 +4,7 @@
 Inspect Result | AirQuest
 @endsection
 
-<link rel="stylesheet" href="{{ asset('airquest/assets/css/inspect-result.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/inspect-result.css') }}">
 
 @section('content')
 <div class="inspect-result">
@@ -20,13 +20,11 @@ Inspect Result | AirQuest
                 <p><strong>ลองจิจูด :</strong> {{ $data['cl_long'] }}</p>
                 <p><strong>ค่า AQI :</strong> {{ $data['ld_aqi_value'] }}</p>
             </div>
-
         </div>
-    </div>
-    <div class="buttons">
-        <button class="button">บันทึกข้อมูล</button>
-        <button class="button" onclick="window.history.back()">ย้อนกลับ</button>
-    </div>
+        <div class="buttons">
+            <button class="btn-filled" onclick="window.history.back()" style="padding: 10px 30px"><p>ย้อนกลับ</p></button>
+        </div>
+
 
 </div>
 @endsection

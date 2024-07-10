@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ManagerController;
-use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ChartController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -20,13 +20,10 @@ Auth::routes();
 Route::get('/login-store', function(){
     return view('login_store');
 });
-//Route::get('/login', [LoginController::class, 'login'])->name('login');
-Route::post('/airquest/login', [LoginController::class, 'login']);
-Route::post('/airquest/logout', [LoginController::class, 'logout'])->name('logout');
+
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-
-Route::get('admin',function(){
+Route::get('/admin',function(){
     return view('admin.admin');
 })->name('admin')->middleware('admin');
 
@@ -88,6 +85,8 @@ Route::get('/search-result', [AQIController::class, 'showSearchResult'])->name('
 Route::get('/checkpoint-details/{checkpointId}', [AQIController::class, 'showCheckpointDetails'])->name('checkpoint.details')->middleware('tourist');
 Route::get('/inspect/{checkpointId}', [AQIController::class, 'showInspectData'])->name('inspect.data')->middleware('tourist');
 Route::get('/inspect-result/{id}', [AQIController::class, 'showInspectResult'])->name('inspect.result')->middleware('tourist');
+Route::get('/inspect/download/{checkpointId}', [AQIController::class, 'downloadInspectData'])->middleware('tourist');
+Route::get('/inspect/downloadInspect/{id}', [AQIController::class, 'downloadOnlyInspectData'])->middleware('tourist');
 
 Route::post('/tourist/check-in/{latitude}/{longitude}',[CheckInController::class,'userCheckIn'])->middleware('tourist');
 
@@ -119,9 +118,9 @@ Route::get('locate', function(){
 Route::get('/admin/create-manager/form', [AdminController::class,'index'])->middleware('admin');
 
 Route::post('/admin/create-manager/process', [AdminController::class,'insertManager'])->name('store_regis')->middleware('admin');
- Route::get('/admin/create-manager/process',function(){
-     return redirect('/role-checker');
- });
+Route::get('/admin/create-manager/process',function(){
+    return redirect('/role-checker');
+});
 Route::get('/admin/create-manager/result' , [AdminController::class,'registerResult'])->middleware('admin');
 
 Route::get('/manager/create-store/form', function(){
@@ -129,7 +128,7 @@ Route::get('/manager/create-store/form', function(){
 })->middleware('manager');
 
 Route::get('/manager/create_store/result', [ManagerController::class,'registerResult'])->middleware('manager');
-Route::post('/manager/create-store/process', [ManagerController::class,'insertStore'])->name('create-store')->middleware('manager');
+Route::post('/manager/create_store/process', [ManagerController::class,'insertStore'])->name('create-store')->middleware('manager');
 Route::get('/manager/create_store/process',function(){
     return redirect('/role-checker');
 });
@@ -139,7 +138,7 @@ Route::get('/admin/manage-manager', [AdminController::class, 'manageManager'])->
 Route::get('/admin/search-manager', [AdminController::class, 'searchManager'])->name('admin.search-manager');
 Route::get('/admin/manager-details/{id}', [AdminController::class, 'showManagerDetails'])->name('admin.manager-details');
 Route::put('/admin/update-manager/{id}', [AdminController::class, 'updateManagerDetails'])->name('admin.update-manager');
-Route::get('/airquest/admin', [AdminController::class, 'admin'])->name('admin.admin');
+Route::get('/admin', [AdminController::class, 'admin'])->name('admin.admin');
 Route::get('/manager/create-checkpoint/form', function(){
     return view('manager.create-checkpoint');
 })->middleware('manager');
@@ -162,19 +161,23 @@ Route::put('/update-checkpoint/{checkpointId}', [AQIController::class, 'updateCh
 Route::post('/store/toggle-lock/{id}', [ManagerController::class, 'toggleLock'])->name('store.toggleLock')->middleware('manager');
 Route::post('/admin/toggle-lock/{id}', [AdminController::class, 'toggleLock'])->name('admin.toggleLock')->middleware('admin');
 Route::get('/store/store-home/token',[RedeemController::class,'storeToken']);
+
+
 Route::get('/manager/edit-store/{id}/reset-point',[ManagerController::class,'redirectToResult'])->name('reset.point')->middleware('manager');
 Route::put('/manager/edit-store/{id}/reset-point/process', [ManagerController::class,'storeRedeemToken'])->name('reset')->middleware('manager');
 
-// Route::get('/manager/edit-store/reset-points/{id}',[ManagerController::class,'storeRedeemToken'])->name('store.reset');
-// // Route::get('/store/reset-points/result',function(){
-// //     return view('store.reset_points');
-// // });
-// Route::get('/manager/edit-store/reset-points/{id}',[ManagerController::class,'storeRedeemToken'])->name('store.reset');
-// // Route::get('/store/reset-points/result',[ManagerController::class,'redirectToResult']);
+Route::get('/chart', [ChartController::class,'aqiAvgChart'])->middleware('tourist');
 
-// Route::get('/manager/edit-store/reset-points',function(){
-//     return view('store.reset_points')->name('manager.reset');
-// });
-// Route::post('/manager/edit-store/reset-points/process',[ManagerController::class,'storeRedeemToken'])->name('points.reset');
-// Route::get('/manager/edit-store/reset-points/result' , [ManagerController::class,'redirectToResult']);
 
+Route::get('/aqi-chart',[ChartController::class,'aqiChart'])->middleware('tourist');
+
+
+Route::get('/aqi-avg',[ChartController::class,'aqiAvgChart'])->middleware('tourist');
+
+Route::post('/chart',[ChartController::class,'customChart'])->middleware('tourist');
+Route::post('/chart/by-date',[ChartController::class,'customChartByDate'])->middleware('tourist');
+Route::get('/chart/by-date',[ChartController::class,'aqiAvgChart'])->middleware('tourist');
+Route::get('/inspect/chart/{checkpointId}', [ChartController::class, 'customChartByDate'])->middleware('tourist');
+Route::post('/inspect/chart/{checkpointId}', [ChartController::class, 'customChartByDate'])->middleware('tourist');
+Route::get('/inspect/chart/compare/{checkpointId}', [ChartController::class, 'compareChart'])->middleware('tourist');
+Route::post('/inspect/chart/compare/{checkpointId}', [ChartController::class, 'compareChart'])->middleware('tourist');

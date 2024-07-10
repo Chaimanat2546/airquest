@@ -17,7 +17,7 @@ class ManagerController extends Controller
 {
     public function checkpointQrCodeGenerator($lat, $long)
     {
-        $string = 'https://prepro.informatics.buu.ac.th/airquest/tourist/instruction/' . $lat . '/' . $long;
+        $string = 'http://localhost:80/tourist/instruction/' . $lat . '/' . $long;
         $qr_code = QrCode::size(250)
             ->format('png')
             ->style('dot')
@@ -241,29 +241,31 @@ class ManagerController extends Controller
     }
     public function storeRedeemToken($id, Request $request)
     {
-
-        $token = $request->input('token');
+        // รวมค่า token จากหลายช่องป้อนข้อมูล
+        $tokenArray = $request->input('token');
+        $token = implode('', $tokenArray);
+        
         $user = User::find($id);
-        if ($user->u_redeem_token == $token) {
+        if ($user && $user->u_redeem_token == $token) {
             $user->u_points = 0;
             $token_new = $this->generatePasswordManager();
             $user->u_redeem_token = $token_new;
             $user->save();
-
+            
             return redirect('manager')
-            ->with('success', true)
-            ->with('points',  $user->u_points)
-            ->with('user_name', $user->u_name);
-
-
+                ->with('success', true)
+                ->with('points', $user->u_points)
+                ->with('user_name', $user->u_name);
         }
-
+        
         return redirect('/manager/edit-store/reset-points/result')
             ->with('error', 'InvalidToken')
             ->with('user_name', $user->u_name);
     }
-    public function redirectToResult($id){
+
+    public function redirectToResult($id)
+    {
         $user = User::find($id);
-        return view('store.reset_points',compact('user'));
+        return view('store.reset_points', compact('user'));
     }
 }

@@ -36,18 +36,23 @@ async function fetchAQI(lat, lon) {
             const aqi = result.data.current.pollution.aqius;
             const city = result.data.city;
             const country = result.data.country;
+            const weather = result.data.current.weather.ic;
+            const weatherIcon = getWeatherIcon(weather);
+            const weatherDescription = getWeatherDescription(weather);
+            const temporature = result.data.current.weather.tp;
+            const wind = result.data.current.weather.ws;
 
-            document.getElementById('location').textContent = `${city}, ${country}`;
+            document.getElementById('weather-icon').textContent = `${weatherIcon}`;
+            document.getElementById('tp').textContent = `${temporature} °C`;
+            document.getElementById('ws').textContent = `${wind} m/s`;
+            document.getElementById('location').textContent = `${city} , ${country}`;
             document.getElementById('aqi-value').textContent = aqi;
 
             const recommendation = getRecommendation(aqi);
             document.querySelector('.recommendation').innerHTML = recommendation;
 
             const aqiLevel = getAqiLevel(aqi);
-            document.querySelector('.aqi-level').innerHTML = aqiLevel;
-
-            const borderColor = getBorderColor(aqi);
-            document.querySelector('.aqi').style.borderColor = borderColor;
+            document.querySelector('.aqi-level').textContent = `${aqiLevel} และ ${weatherDescription}`;
         } else if (result.status === 'fail') {
             throw new Error(result.data.message || 'ไม่สามารถดึงข้อมูลได้ เนื่องจาก API ส่งสถานะ fail');
         } else {
@@ -60,46 +65,84 @@ async function fetchAQI(lat, lon) {
         throw error;
     }
 }
+
 function getAqiLevel(aqiValue) {
     let level;
     if (aqiValue <= 50) {
-        level = '<p>คุณภาพ - ดี</p>';
+        level = 'คุณภาพอากาศ : ดี ';
     } else if (aqiValue <= 100) {
-        level = '<p>คุณภาพ - ปานกลาง</p>';
+        level = 'คุณภาพอากาศ : ปานกลาง ';
     } else if (aqiValue <= 200) {
-        level = '<p>คุณภาพ - ค่อนข้างแย่</p>';
+        level = 'คุณภาพอากาศ : ค่อนข้างแย่ ';
     } else {
-        level = '<p>คุณภาพ - แย่</p>';
+        level = 'คุณภาพอากาศ : แย่ ';
     }
 
     return level;
 }
+
 function getRecommendation(aqiValue) {
     let recommendation;
 
     if (aqiValue <= 50) {
-        recommendation = '<p>😊 คุณภาพอากาศก็ดี ไม่จำเป็นต้องสวมหน้ากาก</p><br><p>🏃‍♂️ ส่งเสริมกิจกรรมกลางแจ้งให้มากขึ้น</p>';
+        recommendation = '<p>😊 คุณภาพอากาศดี ไม่จำเป็นต้องสวมหน้ากาก</p><p>🏃‍♂️ ส่งเสริมกิจกรรมกลางแจ้งให้มากขึ้น</p>';
     } else if (aqiValue <= 100) {
-        recommendation = '<p>😕 ก็ดีนะ แต่แนะนำให้สวมหน้ากากอนามัย</p><br><p>🏡 ปิดประตูและหน้าต่างไว้เพื่อลดการไหลของอากาศที่ปนเปื้อน</p>';
+        recommendation = '<p>😕 คุณภาพอากาศก็ดี แต่แนะนำให้สวมหน้ากากอนามัย</p><p>🏡 ปิดประตูและหน้าต่างไว้เพื่อลดการไหลของอากาศที่ปนเปื้อน</p>';
     } else if (aqiValue <= 200) {
-        recommendation = '<p>😷 คุณภาพอากาศไม่ดีต่อสุขภาพ สวมหน้ากากอนามัยและหลีกเลี่ยงกิจกรรมกลางแจ้ง</p><br><p>🏡 ปิดประตูและหน้าต่างและใช้เครื่องฟอกอากาศหากเป็นไปได้</p>';
+        recommendation = '<p>😷 คุณภาพอากาศไม่ดีต่อสุขภาพ สวมหน้ากากอนามัยและหลีกเลี่ยงกิจกรรมกลางแจ้ง</p><p>🏡 ปิดประตูและหน้าต่างและใช้เครื่องฟอกอากาศหากเป็นไปได้</p>';
     } else {
-        recommendation = '<p>😨 คุณภาพอากาศเป็นอันตราย หลีกเลี่ยงการออกไปข้างนอกและอยู่ในบ้าน</p><br><p>🚫 ปิดประตูและหน้าต่างทั้งหมด และใช้เครื่องฟอกอากาศหากเป็นไปได้</p>';
+        recommendation = '<p>😨 คุณภาพอากาศเป็นอันตราย หลีกเลี่ยงการออกไปข้างนอกและอยู่ในบ้าน</p><p>🚫 ปิดประตูและหน้าต่างทั้งหมด และใช้เครื่องฟอกอากาศหากเป็นไปได้</p>';
     }
 
     return recommendation;
 }
 
-function getBorderColor(aqiValue) {
-    if (aqiValue <= 50) {
-        return '#2ecc71'; // สีเขียว (Good)
-    } else if (aqiValue <= 100) {
-        return '#f1c40f'; // สีเหลือง (Moderate)
-    } else if (aqiValue <= 150) {
-        return '#e67e22'; // สีส้ม (Unhealthy for Sensitive Groups)
-    } else if (aqiValue <= 200) {
-        return '#e74c3c'; // สีแดง (Unhealthy)
-    } else {
-        return '#8e44ad'; // สีม่วง (Very Unhealthy)
-    }
+function getWeatherIcon(weatherCode) {
+    const weatherIcons = {
+        '01d': '☀️', // แดดจัด (กลางวัน)
+        '01n': '🌙', // ท้องฟ้าแจ่มใส (กลางคืน)
+        '02d': '⛅', // เมฆบางส่วน (กลางวัน)
+        '02n': '☁️', // เมฆบางส่วน (กลางคืน)
+        '03d': '☁️', // เมฆเป็นส่วนมาก (กลางวัน)
+        '03n': '☁️', // เมฆเป็นส่วนมาก (กลางคืน)
+        '04d': '☁️', // มีเมฆมาก (กลางวัน)
+        '04n': '☁️', // มีเมฆมาก (กลางคืน)
+        '09d': '🌧️', // ฝนตกเล็กน้อย (กลางวัน)
+        '09n': '🌧️', // ฝนตกเล็กน้อย (กลางคืน)
+        '10d': '🌦️', // ฝนตก (กลางวัน)
+        '10n': '🌧️', // ฝนตก (กลางคืน)
+        '11d': '⛈️', // ฝนฟ้าคะนอง (กลางวัน)
+        '11n': '⛈️', // ฝนฟ้าคะนอง (กลางคืน)
+        '13d': '❄️', // หิมะ (กลางวัน)
+        '13n': '❄️', // หิมะ (กลางคืน)
+        '50d': '🌫️', // หมอก (กลางวัน)
+        '50n': '🌫️', // หมอก (กลางคืน)
+    };
+
+    return weatherIcons[weatherCode] || '❓'; // ถ้าไม่มีไอคอนที่ตรงกัน ให้แสดงเครื่องหมายคำถาม
+}
+
+function getWeatherDescription(weatherCode) {
+    const weatherDescriptions = {
+        '01d': ' แดดจัด',
+        '01n': ' ท้องฟ้าแจ่มใส',
+        '02d': ' เมฆบางส่วน',
+        '02n': ' เมฆบางส่วน',
+        '03d': ' เมฆเป็นส่วนมาก',
+        '03n': ' เมฆเป็นส่วนมาก',
+        '04d': ' มีเมฆมาก',
+        '04n': ' มีเมฆมาก',
+        '09d': ' ฝนตกเล็กน้อย',
+        '09n': ' ฝนตกเล็กน้อย',
+        '10d': ' ฝนตก',
+        '10n': ' ฝนตก',
+        '11d': ' ฝนฟ้าคะนอง',
+        '11n': ' ฝนฟ้าคะนอง',
+        '13d': ' หิมะ',
+        '13n': ' หิมะ',
+        '50d': ' หมอก',
+        '50n': ' หมอก',
+    };
+
+    return weatherDescriptions[weatherCode] || 'ไม่ทราบสภาพอากาศ';
 }

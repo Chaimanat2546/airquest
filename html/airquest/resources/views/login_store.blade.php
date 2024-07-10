@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Providers | AirQuest</title>
     <link rel="icon" href="https://scontent.futp1-1.fna.fbcdn.net/v/t39.30808-6/447898712_1832135380618002_1505824327257369628_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=5f2048&_nc_eui2=AeHr7nenAGU9zB67QdCMuQAcXVo-SIrdu3ZdWj5Iit27dpvUbjEJ47306pmI9SOPJeOT9JitVBfkEqIL_svDViKY&_nc_ohc=0fg0wBsQR9wQ7kNvgEmk8X2&_nc_ht=scontent.futp1-1.fna&oh=00_AYCDKOPNkaoMOPICsVtToHE5SMPimIQU-yxRVmdUN5JAPg&oe=6667D2FC">
-    <link rel="stylesheet" href="{{asset('airquest/assets/css/login.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/CSS/login.css')}}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
 </head>
@@ -19,7 +19,7 @@
         </div>
         <div class="login-store-button">
             <p style="color: red;font-size:16px">{{ Session::get('error')}}</p>
-            <form method="POST" action="{{ url('/airquest/login') }}">
+            <form method="POST" action="{{ route('login') }}">
                 @csrf
                 <!-- /*frame button login */ -->
                 <div class="div-user">

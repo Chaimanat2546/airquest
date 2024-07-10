@@ -55,7 +55,7 @@
 </style>
 <script>
     function redirectToLogin() {
-        window.location.href = '/airquest/login-store';
+        window.location.href = '/login-store';
     }
 </script>
 

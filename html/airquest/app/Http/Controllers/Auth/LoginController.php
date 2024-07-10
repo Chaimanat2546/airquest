@@ -27,7 +27,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/airquest/role-check';
+    protected $redirectTo = '/role-check';
 
     /**
      * Create a new controller instance.
@@ -41,6 +41,8 @@ class LoginController extends Controller
     }
 
     protected function login(Request $request){
+
+
         $credentials = $request->validate([
             'u_username' => 'required',
             'password' => 'required',
@@ -69,8 +71,4 @@ class LoginController extends Controller
             return redirect('/login-store')->with('error','Invalid Username or Password. Please try again.');
         }
     }
-    public function logout(Request $request) {
-        Auth::logout();
-        return redirect('/login');
-      }
 }

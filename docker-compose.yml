@@ -3,6 +3,7 @@ services:
     php:
         container_name: php
         build: php
+        restart: always
         working_dir: /var/www/html
         volumes:
             - ./html/:/var/www/html

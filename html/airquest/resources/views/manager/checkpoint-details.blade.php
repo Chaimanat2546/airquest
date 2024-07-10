@@ -8,56 +8,80 @@ All Checkpoints | AirQuest
 <style>
     .all-checkpoints {
         padding: 20px;
-        & #title{
+        margin-top: 1rem;
+        text-align: center;
+
+        & #title {
             margin: 10px;
             font-size: 2rem;
+
         }
     }
+
     .search-form {
         margin-top: 5px;
         margin-bottom: 20px;
     }
+
     .search-form input {
         padding: 10px;
-        width: 250px;
+        width: 50%;
+        border-radius: 5px;
+        border: black solid 1px;
     }
+
     .search-form button {
         background-color: #007bff;
         width: 35px;
         height: 35px;
         color: black;
-        background-color: gainsboro;
+        background-color: white;
         cursor: pointer;
         border-radius: 50%;
+        border: none;
+
     }
-    .search-icon{
+
+    .search-icon {
         width: 20px;
         height: 20px;
     }
+
     .checkpoints-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 20px;
     }
+
     .checkpoint-card {
+
         border: 1px solid #ddd;
         border-radius: 8px;
         overflow: hidden;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
     }
+
     .checkpoint-image {
         width: 100%;
         height: 200px;
         object-fit: cover;
     }
+
     .checkpoint-details {
+        display: flex;
+        justify-content: center;
+        align-content: center;
         padding: 15px;
+        height: 55%;
         display: grid;
         text-align: center;
-        & p{
+
+        & p {
             margin: 5px;
         }
     }
+
     .button {
         display: inline-block;
         background-color: #74992e;
@@ -67,13 +91,16 @@ All Checkpoints | AirQuest
         border-radius: 5px;
         margin-top: 10px;
     }
+
     .form-group {
         margin-bottom: 15px;
     }
+
     .form-group label {
         display: block;
         margin-bottom: 5px;
     }
+
     .form-group input {
         width: 100%;
         padding: 10px;
@@ -81,12 +108,59 @@ All Checkpoints | AirQuest
         border-radius: 4px;
     }
 
+    @media only screen and (max-width: 767px) {
+        .checkpoint-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-form input {
+            padding: 10px;
+            width: 70%;
+            border-radius: 5px;
+            border: black solid 1px;
+        }
+
+        .checkpoint-details {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            padding: 50px;
+            height: 53%;
+            display: grid;
+            text-align: center;
+
+            & p {
+                margin: 5px;
+            }
+        }
+
+    }
+
+    @media only screen and (max-height: 678px) {
+        .checkpoint-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-left: -1rem;
+        }
+
+        .search-form input {
+            padding: 10px;
+            width: 70%;
+            border-radius: 5px;
+            border: black solid 1px;
+        }
+    }
 </style>
-<link rel="stylesheet" href="{{ asset('airquest/assets/css/result.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/result.css') }}">
 <div class="all-checkpoints">
     <h1>จุดเช็คอินทั้งหมด</h1>
 
-    <form action="{{ url('airquest/manager/checkpoint-list') }}" method="GET" class="search-form">
+    <form action="{{ route('all-checkpoints') }}" method="GET" class="search-form">
         <input type="text" name="search" placeholder="ค้นหาตามชื่อ, ละติจูด, หรือลองจิจูด" value="{{ $search ?? '' }}">
         <button type="submit">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -98,7 +172,7 @@ All Checkpoints | AirQuest
     <div class="checkpoints-grid">
         @foreach($checkpointsData as $data)
         <div class="checkpoint-card">
-            <img src="{{ asset("/airquest/" .$data['checkpoint']->cl_template_image ?? 'airquest\assets\image\div_logo_airquest.png') }}" alt="Checkpoint Image" class="checkpoint-image">
+            <img src="{{ asset($data['checkpoint']->cl_template_image ?? asset('assets/image/seed_images/checkpoint_seeder_image.png')) }}" alt="Checkpoint Image" class="checkpoint-image">
 
             <div class="checkpoint-details">
                 <h3>{{ $data['checkpoint']->cl_name }}</h3>

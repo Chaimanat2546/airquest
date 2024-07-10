@@ -4,116 +4,194 @@ Check-in Result | Air Quest
 @endsection
 @section('content')
 <style>
-    .page{
+    body, html {
         margin: 0;
         padding: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
+        font-family: 'Kanit', sans-serif;
+        background-color: #F5F7FA;
+        color: #333;
     }
-    .point-value{
-        font-size: 96px;
-        font-weight: bold;
-        position: relative;
-        display: inline-block;
-        color: #000;
-        padding: 0%
-    }
-
-    .points-container{
-        position: relative;
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        border: 11px dashed #54FF84;
+    .page {
         display: flex;
-        flex-shrink: 0;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-        margin-top: 30px;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        width: 100%;
+        max-width: 400px;
         margin-bottom: 20px;
-        color: rgba(0, 0, 0, 0.51);
-
-font-family: Inter;
-font-size: 13px;
-font-style: normal;
-font-weight: 800;
-line-height: normal;
     }
-    .image-data-frame{
-        width: 344px;
-        height: 344px;
-        background: rgba(196, 204, 199, 0.36);
-        box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-        flex-shrink: 0;
-        align-content: center;
-    justify-content: center;
-    justify-items: center;
-    display: grid;
-
+    .success-message {
+        background-color: #4CD985;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-align: center;
     }
-    .imageframe{
-        width: 297px;
-        height: 186px;
-        flex-shrink: 0;
-        box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25) inset;
+    .imageframe {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 15px;
     }
     .image-information-content p {
-    margin: 10px;
-}
-.aqi-value {
-    color: rgba(0, 0, 0, 0.51);
-    font-family: Inter;
-    font-size: 50px;
-    font-style: normal;
-    font-weight: 800;
-    line-height: normal;
-}
-.image-data-frame {
-    color: rgba(0, 0, 0, 0.51);
-    font-family: Inter;
-    font-size: 13px;
-    font-style: normal;
-    font-weight: 800;
-    line-height: normal;
-}
-    </style>
-    <div class="page">
-@if(Session::get('error') == 'AlreadyCheckIn')
-<div>
-    <h1> ขออภัย, คุณเคย checked in ที่นี่แล้ว </h1>
-</div>
-@endif
-@if(Session::get('error') == 'WrongLocation')
-<div>
-    <h1> ขออภัย, ตำแหน่งของคุณไม่ถูกต้อง. </h1>
-</div>
-@endif
-@if(Session::get('error') == 'WrongUserLocation')
-<div>
-    <h1> ขออภัย, คุณอยู่ห่างจากจุด check in มากเกินไป. </h1>
-</div>
-@endif
-@if (Session::get('success')==true)
-<div>
-    <p style="color: green;">Check-in สำเร็จที่ {{ Session::get('checkpoint_name')}}</p>
-</div>
-<div><h1 class="aqi-value">AQI : {{ Session::get('aqi') }}</h1></div>
-<div class="image-data-frame">
-        <img class="imageframe" src="{{ "/airquest/" . Session::get('image_path') }}" alt="">
-    <div class="image-information-content">
-        <p>ผู้ถ่ายภาพ : {{ Session::get('photographer') }}</p>
-        <p>วัน/เวลา : {{ Session::get('datetime') }}</p>
-        <p>ละติจูด, ลองจิจูด : {{ Session::get('lat') }}, {{ Session::get('long') }}</p>
-    </div>
-</div>
-<div class="points-container">
-    <div class="point-value">2</div>
-    <div class="txt-point">POINTS</div>
-</div>
-@endif
-<a href="{{url('/role-checker')}}" class="btn-history" >HOME</a>
+        margin: 10px 0;
+        font-size: 14px;
+    }
+    .environmental-data {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+    }
+    .env-item {
+        text-align: center;
+        padding: 10px;
+        border-radius: 10px;
+        background-color: #F0F4F8;
+    }
+    .env-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2D3748;
+    }
+    .env-label {
+        font-size: 12px;
+        color: #718096;
+    }
+    .points-container {
+        background: #4CD985;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 20px auto;
+        box-shadow: 0 4px 6px rgba(76, 217, 133, 0.4);
+    }
+    .point-value {
+        font-size: 40px;
+        font-weight: bold;
+        color: white;
+    }
+    .txt-point {
+        font-size: 14px;
+        color: white;
+    }
+    .btn-history{
+    padding: 15px 30px;
+    border: 2px solid #2c2c2c;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+    width: 100%;
+  }
+
+  .btn-history::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    transform: scale(0);
+    transition: transform 0.5s ease;
+  }
+
+  .btn-history:hover::after {
+    transform: scale(4);
+  }
+
+  .btn-history:hover {
+    border-color: #666666;
+    background: #292929;
+  }
+    .error {
+        background-color: #FED7D7;
+        color: #9B2C2C;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        width: 100%;
+        max-width: 400px;
+        margin: 20px auto;
+    }
+    .text-error {
+        font-size: 18px;
+        margin: 0;
+    }
+</style>
+<div class="page">
+    @if(Session::get('error'))
+        <div class="error">
+            <h2 class="text-error">
+                @if(Session::get('error') == 'AlreadyCheckIn')
+                    ขออภัย คุณเคย checked in ที่นี่แล้ว
+                @elseif(Session::get('error') == 'WrongLocation')
+                    ขออภัย ตำแหน่งของคุณไม่ถูกต้อง
+                @elseif(Session::get('error') == 'WrongUserLocation')
+                    ขออภัย คุณอยู่ห่างจากจุด check in มากเกินไป
+                @endif
+            </h2>
+        </div>
+    @elseif(Session::get('success') == true)
+        <div class="success-message">
+            <p>Check-in สำเร็จที่ {{ Session::get('checkpoint_name')}}</p>
+        </div>
+
+        <div class="card">
+            <img class="imageframe" src="{{ Session::get('image_path') }}" alt="Check-in Location">
+            <div class="image-information-content">
+                <p><strong>ผู้ถ่ายภาพ:</strong> {{ Session::get('photographer') }}</p>
+                <p><strong>วัน/เวลา:</strong> {{ Session::get('datetime') }}</p>
+                <p><strong>พิกัด:</strong> {{ Session::get('lat') }}, {{ Session::get('long') }}</p>
+            </div>
+            <div class="environmental-data">
+                <div class="env-item">
+                    <div class="env-value">{{ Session::get('aqi') }}</div>
+                    <div class="env-label">AQI</div>
+                </div>
+                <div class="env-item">
+                    <div class="env-value">{{ Session::get('hu') }}%</div>
+                    <div class="env-label">ความชื้น</div>
+                </div>
+                <div class="env-item">
+                    <div class="env-value">{{ Session::get('tp') }}°C</div>
+                    <div class="env-label">อุณหภูมิ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="points-container">
+            <div class="point-value">2</div>
+            <div class="txt-point">POINTS</div>
+        </div>
+    @endif
+
+    <button class="btn-history" onclick="window.location.href='/role-checker'">ตกลง</button>
 </div>
 @endsection
