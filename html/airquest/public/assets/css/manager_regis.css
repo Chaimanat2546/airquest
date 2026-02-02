@@ -1,0 +1,110 @@
+.content-manager-regis {
+    margin-left: 1rem;
+}
+.manager-regis{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: calc(100vh - 3.5rem);
+}
+
+.div-input {
+    margin-top: 1rem;
+}
+
+.name,
+#region,
+#password {
+    width: 20rem;
+    height: 3.5rem;
+    border-radius: 7px;
+    font-size: large;
+    padding: 1rem;
+    border: 1px solid black;
+
+
+}
+.input-location{
+    width: 8rem;
+    height: 3.5rem;
+    border-radius: 7px;
+    font-size: large;
+    padding: 1rem;
+    border: 1px solid black;
+    margin: 5px;
+}
+.btn-get-location{
+    font-size: 36px;
+}
+
+.btn-get-location:hover{
+    cursor: pointer;
+}
+
+.justify-center{
+    display: flex;
+    align-items: center;
+}
+
+
+
+.header-text {
+    font-size: larger;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
+
+.input-name {
+    width: 100%;
+    margin-top: 4rem;
+    align-items: center;
+    text-align: center;
+
+}
+
+.select-region {
+    margin-top: auto;
+}
+
+.input-name p {
+    text-align: left;
+}
+
+.btn-manage-regis {
+    background-color: #F3F3F3;
+    border-radius: 15px;
+    box-shadow: #00000040 0 5px 2px;
+    color: black;
+    cursor: pointer;
+    display: inline-block;
+    padding: 15px 150px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 250ms;
+    border: 0;
+    font-size: 1rem;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    margin-top: 7rem;
+}
+
+@media screen and (max-width: 767px) {
+
+    .name,
+    #region,
+    #password {
+        width: 20rem;
+        height: 3.5rem;
+        border-radius: 7px;
+
+    }
+    .content-manager-regis {
+        margin-top: 10%;
+        height: 80%;
+    }
+    .btn-manage-regis {
+        margin-top: 65%;
+    }
+
+}

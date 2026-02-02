@@ -1,0 +1,65 @@
+
+.frame p {
+        font-size: medium;
+    }
+
+    .btn-redeem-manager {
+        background-color: #F3F3F3;
+        border-radius: 15px;
+        box-shadow: #00000040 0 5px 2px;
+        color: black;
+        cursor: pointer;
+        display: inline-block;
+        padding: 15px 120px;
+        text-align: center;
+        text-decoration: none;
+        transition: all 250ms;
+        border: 0;
+        font-size: 1rem;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        margin-top: 3rem;
+        width: 100%;
+    
+    }
+
+    .frame-history {
+        background: #A3B5A951;
+        margin: 1.5rem;
+        border-radius: 10px;
+        box-shadow: #00000040 0 -5px 2px;
+        max-height: 80%;
+        width: 88%;
+        overflow: auto;
+    }
+
+    .frame::-webkit-scrollbar {
+        display: none;
+    }
+
+    .content-manager-history {
+        width: 100%;
+        height: 70%;
+        margin-top: 20%;
+        background: #B3D6C075;
+        border-radius: 15px;
+        box-shadow: #00000040 5px 0 2px 0;
+    }
+
+    .header-history-manager {
+        margin-top: 1rem;
+    }
+
+    .header-history-manager p {
+        font-size: 1.5rem;
+        margin-left: 2rem;
+    }
+
+    @media screen and (max-width: 767px) {
+        .btn-redeem-manager {
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+        }
+    }

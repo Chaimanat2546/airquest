@@ -18,3 +18,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/server_conf
+/server_data
+/public/locations
+/public/checkpoints

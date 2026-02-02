@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.login_page {
+    width: 100%;
+    height: 100vh;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.logo_air_quest {
+    height: 122px;
+    width: 296px;
+    margin: auto;
+}
+
+.logo_air_quest img {
+    max-width: 100%;
+    height: auto;
+}
+
+.login_button {
+    margin: auto;
+    width: 100%;
+    max-width: 376px;
+    height: auto;
+    margin-top: 20%;
+    text-align: center;
+}
+
+.div_google,
+.div_providers {
+    text-align: center;
+    border-radius: 17px;
+    width: 100%;
+    margin-top: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn_google,
+.btn_prov {
+    width: 100%;
+    height: 100%;
+    border-radius: 17px;
+    color: white;
+    font-size: 20px;
+    font-family: serif;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 30px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn_google {
+    background: #E66767;
+}
+
+.btn_google:hover {
+    background: #D45F5F;
+}
+
+.btn_prov {
+    background: #8EB39B;
+}
+
+.btn_prov:hover {
+    background-color: #779682;
+}
+
+.btn_google i,
+.btn_prov i {
+    font-size: xx-large;
+    margin-right: 20px;
+}
+
+.logo_buu_pageStore {
+    margin-top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_buu_pageStore img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Styles for the login providers page */
+.login_store_button {
+    margin: auto;
+    width: 100%;
+    max-width: 376px;
+    height: auto;
+    margin-top: 20%;
+}
+
+.div_user,
+.div_pass {
+    position: relative;
+    margin-top: 3%;
+}
+
+.div_user i,
+.div_pass i {
+    color: #6E9178;
+    left: 20px;
+    font-size: x-large;
+    position: absolute;
+    top: 70%;
+    transform: translateY(-50%);
+}
+.div_pass i{
+    top: 75%;
+}
+
+.lb_username,
+.lb_password {
+    border: none;
+    border-style: inset;
+    border-radius: 12px;
+    width: 100%;
+    height: 5vh;
+    text-align: left;
+    background: #BFE3D1;
+    box-sizing: border-box;
+    padding-left: 60px;
+    font-size: large;
+}
+
+.lb_password {
+    margin-top: 5%;
+}
+
+.btn_login {
+    border-radius: 12px;
+    width: 100%;
+    height: 7vh;
+    text-align: center;
+    margin-top: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 25px;
+    font-family: serif;
+    background: #8EB39B;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn_login:hover {
+    background-color: #779682;
+}
+
+.logo_buu {
+    margin-top: 38%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo_buu img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Styles for smaller screens */
+@media (max-width: 600px) {
+    .logo_air_quest {
+        padding-top: 20%;
+    }
+
+    .login_button,
+    .login_store_button {
+        margin-top: 10%;
+    }
+
+    .btn_google,
+    .btn_prov,
+    .btn_login {
+        font-size: 20px;
+        padding: 16px;
+    }
+}
+
+/* Styles for larger screens */
+@media (min-width: 600px) {
+    .login_page {
+        width: 100%;
+        height: 100vh;
+        background: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+    }
+
+    .logo_air_quest {
+        padding-top: 5%;
+    }
+
+    .login_button,
+    .login_store_button {
+        margin-top: 5%;
+    }
+    .btn_google,
+    .btn_prov,
+    .btn_login {
+        font-size: 20px;
+        padding: 16px;
+    }
+}
